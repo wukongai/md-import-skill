@@ -1,0 +1,4 @@
+schema_version: "1.0"
+display_name: MD Import
+short_description: Convert local text PDF or DOCX files to path-safe Markdown.
+default_prompt: Convert the supplied local PDF or DOCX into Markdown in an explicit output directory, preserving the source file and stopping safely on unsupported or scanned inputs.

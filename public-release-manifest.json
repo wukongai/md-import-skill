@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "name": "md-import-skill",
+  "version": "0.1.0rc1",
+  "maturity": "release-candidate",
+  "public_core": [
+    "local-text-pdf",
+    "local-docx",
+    "pdf-text-layer-probe",
+    "generic-frontmatter",
+    "conflict-protection",
+    "atomic-output"
+  ],
+  "license_candidate": "Apache-2.0",
+  "license_approval": "approved-for-public-release",
+  "remote_status": "approved-public",
+  "release_status": "rc-without-tag-or-release",
+  "binary_assets": [
+    {
+      "path": "docs/images/md-import-cover.png",
+      "source": "ai-router-generated",
+      "owner": "public-release-owner",
+      "license": "Apache-2.0",
+      "purpose": "user-guide-cover"
+    },
+    {
+      "path": "docs/images/md-import-workflow.png",
+      "source": "ai-router-generated",
+      "owner": "public-release-owner",
+      "license": "Apache-2.0",
+      "purpose": "install-to-vault-workflow"
+    },
+    {
+      "path": "docs/images/md-import-boundaries.png",
+      "source": "ai-router-generated",
+      "owner": "public-release-owner",
+      "license": "Apache-2.0",
+      "purpose": "capability-boundaries"
+    }
+  ],
+  "file_defaults": {
+    "source": "clean-room",
+    "owner": "public-release-owner",
+    "license": "Apache-2.0",
+    "secrets_risk": "deterministic-scan-required",
+    "unlisted_policy": "exclude-and-fail"
+  },
+  "files": [
+    {"path": ".github/workflows/ci.yml", "mode": "ci", "capability": "remote-regression", "tests": ["github-actions"]},
+    {"path": ".gitignore", "mode": "repository-metadata", "capability": "clean-history", "tests": ["test_release.py"]},
+    {"path": "CHANGELOG.md", "mode": "documentation", "capability": "release-metadata", "tests": ["test_release.py"]},
+    {"path": "LICENSE", "mode": "legal", "capability": "license", "tests": ["test_release.py"]},
+    {"path": "NOTICE", "mode": "legal", "capability": "third-party-ledger", "tests": ["test_release.py"]},
+    {"path": "README.md", "mode": "documentation", "capability": "user-entry", "tests": ["test_documentation.py"]},
+    {"path": "USER_GUIDE.md", "mode": "documentation", "capability": "ordinary-user-onboarding", "tests": ["test_documentation.py"]},
+    {"path": "SECURITY.md", "mode": "documentation", "capability": "security-boundary", "tests": ["test_documentation.py"]},
+    {"path": "SKILL.md", "mode": "runtime", "capability": "agent-entry", "tests": ["test_documentation.py"]},
+    {"path": "VERSION", "mode": "release-metadata", "capability": "version", "tests": ["test_release.py"]},
+    {"path": "agents/openai.yaml", "mode": "runtime-metadata", "capability": "agent-entry", "tests": ["test_documentation.py"]},
+    {"path": "capabilities.json", "mode": "release-metadata", "capability": "capability-truth", "tests": ["test_documentation.py"]},
+    {"path": "docs/images/md-import-boundaries.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
+    {"path": "docs/images/md-import-cover.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
+    {"path": "docs/images/md-import-workflow.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
+    {"path": "public-release-manifest.json", "mode": "release-metadata", "capability": "default-deny-closure", "tests": ["test_release.py"], "notes": "Integrity is bound by the candidate fingerprint to avoid recursive self-hashing."},
+    {"path": "pyproject.toml", "mode": "build-metadata", "capability": "independent-install", "tests": ["test_release.py"]},
+    {"path": "references/dependencies.md", "mode": "documentation", "capability": "dependency-diagnostics", "tests": ["test_documentation.py"]},
+    {"path": "references/troubleshooting.md", "mode": "documentation", "capability": "failure-recovery", "tests": ["test_documentation.py"]},
+    {"path": "references/workflow.md", "mode": "documentation", "capability": "task-workflow", "tests": ["test_documentation.py"]},
+    {"path": "scripts/md_import.py", "mode": "runtime", "capability": "cli-entry", "tests": ["test_cli.py", "self-test.json"]},
+    {"path": "scripts/check_environment.py", "mode": "diagnostic", "capability": "dependency-diagnostics", "tests": ["test_doctor.py"]},
+    {"path": "scripts/verify_release.py", "mode": "verification", "capability": "release-scan", "tests": ["test_release.py", "self-test.json"]},
+    {"path": "skill.contract.yaml", "mode": "runtime-contract", "capability": "behavior-contract", "tests": ["test_documentation.py"]},
+    {"path": "src/md_import_skill/__init__.py", "mode": "runtime", "capability": "package-api", "tests": ["test_release.py"]},
+    {"path": "src/md_import_skill/cli.py", "mode": "runtime", "capability": "cli-entry", "tests": ["test_cli.py"]},
+    {"path": "src/md_import_skill/conversion.py", "mode": "runtime", "capability": "conversion-core", "tests": ["test_conversion.py", "test_cli.py"]},
+    {"path": "src/md_import_skill/doctor.py", "mode": "diagnostic", "capability": "dependency-diagnostics", "tests": ["test_doctor.py"]},
+    {"path": "src/md_import_skill/frontmatter.py", "mode": "runtime", "capability": "generic-frontmatter", "tests": ["test_frontmatter.py"]},
+    {"path": "src/md_import_skill/routing.py", "mode": "runtime", "capability": "input-routing", "tests": ["test_routing.py"]},
+    {"path": "tests/__init__.py", "mode": "test", "capability": "test-bootstrap", "tests": ["unittest-discovery"]},
+    {"path": "tests/_support.py", "mode": "test", "capability": "synthetic-fixtures", "tests": ["test_cli.py"]},
+    {"path": "tests/cases/failure.yaml", "mode": "test-contract", "capability": "failure-regression", "tests": ["creation-review"]},
+    {"path": "tests/cases/high-risk.yaml", "mode": "test-contract", "capability": "security-regression", "tests": ["creation-review"]},
+    {"path": "tests/cases/success.yaml", "mode": "test-contract", "capability": "success-regression", "tests": ["creation-review"]},
+    {"path": "tests/self-test.json", "mode": "test-contract", "capability": "portable-self-test", "tests": ["skill-self-test"]},
+    {"path": "tests/test_clean_room.py", "mode": "test", "capability": "clean-room", "tests": ["unittest-discovery"]},
+    {"path": "tests/test_cli.py", "mode": "test", "capability": "mup-integration", "tests": ["unittest-discovery"]},
+    {"path": "tests/test_conversion.py", "mode": "test", "capability": "conversion-core", "tests": ["unittest-discovery"]},
+    {"path": "tests/test_documentation.py", "mode": "test", "capability": "capability-truth", "tests": ["unittest-discovery"]},
+    {"path": "tests/test_doctor.py", "mode": "test", "capability": "dependency-diagnostics", "tests": ["unittest-discovery"]},
+    {"path": "tests/test_frontmatter.py", "mode": "test", "capability": "path-safe-output", "tests": ["unittest-discovery"]},
+    {"path": "tests/test_release.py", "mode": "test", "capability": "default-deny-closure", "tests": ["unittest-discovery"]},
+    {"path": "tests/test_routing.py", "mode": "test", "capability": "input-routing", "tests": ["unittest-discovery"]}
+  ],
+  "runtime_dependencies": [
+    {
+      "name": "MarkItDown",
+      "delivery": "user-installed-external-program",
+      "license": "MIT"
+    },
+    {
+      "name": "Poppler pdftotext",
+      "delivery": "user-installed-external-program",
+      "license": "GPL-2.0-or-later"
+    }
+  ]
+}

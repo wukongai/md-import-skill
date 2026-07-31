@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "tests": [
+    {
+      "id": "release-verifier",
+      "script": "scripts/verify_release.py",
+      "expected_exit": 0,
+      "stdout_contains": [
+        "RELEASE_VERIFY_OK"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "id": "cli-requires-input",
+      "script": "scripts/md_import.py",
+      "expected_exit": 2,
+      "stderr_contains": [
+        "usage:",
+        "--output-dir"
+      ],
+      "timeout_seconds": 10
+    },
+    {
+      "id": "environment-doctor-contract",
+      "script": "scripts/check_environment.py",
+      "expected_exit": 3,
+      "stdout_contains": [
+        "MD_IMPORT_ENVIRONMENT_NEEDS_SETUP",
+        "Install:",
+        "references/dependencies.md"
+      ],
+      "timeout_seconds": 10
+    }
+  ]
+}

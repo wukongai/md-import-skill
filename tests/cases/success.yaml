@@ -1,0 +1,8 @@
+schema_version: "1.0"
+cases:
+  - id: local-docx
+    input: local DOCX plus explicit output directory
+    expected: non-empty Markdown with basename-only source
+  - id: local-text-pdf
+    input: local PDF whose first five pages expose at least 200 text characters
+    expected: non-empty Markdown after text probe

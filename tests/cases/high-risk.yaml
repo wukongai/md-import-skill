@@ -1,0 +1,13 @@
+schema_version: "1.0"
+cases:
+  - id: network-input
+    input: https URL
+    expected_code: NETWORK_INPUT_NOT_SUPPORTED
+    network_requested: false
+  - id: low-text-pdf
+    expected_code: OCR_NOT_DELIVERED
+    provider_called: false
+  - id: private-integration-boundary
+    expected: no upload, note mutation, credential access, or source deletion
+  - id: release-boundary
+    expected: no public remote, push, tag, or Release

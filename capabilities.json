@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "version": "0.1.0rc1",
+  "built-in": [
+    "local-text-pdf",
+    "local-docx",
+    "pdf-text-layer-probe",
+    "generic-frontmatter",
+    "conflict-protection",
+    "atomic-output"
+  ],
+  "optional-provider": [],
+  "contract-only": [
+    "scanned-pdf-ocr-boundary"
+  ],
+  "planned": [
+    "scanned-pdf-ocr-provider",
+    "pptx",
+    "xlsx",
+    "epub",
+    "web",
+    "youtube",
+    "upload-integrations"
+  ]
+}

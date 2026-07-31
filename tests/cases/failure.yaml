@@ -1,0 +1,14 @@
+schema_version: "1.0"
+cases:
+  - id: missing-source
+    expected_code: SOURCE_NOT_FOUND
+    output_created: false
+  - id: unsupported-format
+    expected_code: UNSUPPORTED_FORMAT
+    output_created: false
+  - id: output-conflict
+    expected_code: OUTPUT_EXISTS
+    existing_output_unchanged: true
+  - id: empty-conversion
+    expected_code: EMPTY_OUTPUT
+    output_created: false

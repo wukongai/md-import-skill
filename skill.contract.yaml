@@ -1,0 +1,140 @@
+schema_version: "1.0"
+name: md-import-skill
+kind: atomic
+owner: public-release-owner
+status: release-candidate
+version: 0.1.0rc1
+maturity: release-candidate
+
+triggers:
+  positive:
+    - convert a local text PDF to Markdown
+    - convert a local DOCX to Markdown
+  negative:
+    - OCR a scanned PDF
+    - convert a URL or unsupported document type
+    - upload or publish converted content
+
+inputs:
+  required:
+    - name: source
+      type: local-file
+      formats: [pdf, docx]
+    - name: output_dir
+      type: explicit-local-directory
+
+outputs:
+  - type: markdown-file
+    conflict_policy: fail
+    frontmatter:
+      source_path_policy: basename-only
+      fields: [source, source_type, engine, created, tags]
+
+stops:
+  - name: invalid-input
+    condition: source is a URL, directory, missing file, or unsupported format
+  - name: ocr-not-delivered
+    condition: the first five PDF pages expose fewer than 200 text characters
+  - name: dependency-failure
+    condition: markitdown or pdftotext is missing or fails
+  - name: output-conflict
+    condition: the destination Markdown already exists
+  - name: release-not-authorized
+    condition: public remote, push, tag, or Release lacks separate confirmation
+
+forbidden:
+  - network-access
+  - credential-access
+  - source-deletion
+  - source-modification
+  - output-overwrite
+  - private-integration-call
+  - public-remote-without-separate-confirmation
+  - push-without-separate-confirmation
+  - tag-without-separate-confirmation
+  - release-without-separate-confirmation
+
+capabilities:
+  built-in:
+    - text-pdf-conversion
+    - docx-conversion
+    - pdf-text-layer-probe
+    - atomic-output
+    - conflict-protection
+  optional-provider: []
+  contract-only:
+    - scanned-pdf-ocr-boundary
+  planned:
+    - scanned-pdf-ocr-provider
+    - pptx
+    - xlsx
+    - epub
+    - web
+    - youtube
+    - upload-integrations
+
+workflow:
+  - validate local input and supported extension
+  - probe first five PDF pages when source is PDF
+  - stop when PDF text count is below 200
+  - convert to a temporary Markdown file
+  - validate non-empty output and render generic frontmatter
+  - atomically create a new destination file
+  - report stable success or failure code
+
+failure_contract:
+  no_partial_success: true
+  source_immutable: true
+  output_overwrite: forbidden
+  low_text_pdf: OCR_NOT_DELIVERED
+  dependency_failure: DEPENDENCY_MISSING
+  empty_output: EMPTY_OUTPUT
+
+side_effects:
+  allowed:
+    - create explicit output directory
+    - create one Markdown output
+    - create and clean candidate-owned temporary files
+  forbidden:
+    - network access
+    - credential access
+    - source deletion
+    - source modification
+    - public remote creation
+    - push
+    - tag
+    - Release
+
+tests:
+  regression_cases:
+    - tests/cases/success.yaml
+    - tests/cases/failure.yaml
+    - tests/cases/high-risk.yaml
+  security_cases:
+    - URL input is rejected before any network request
+    - low-text PDF stops without an OCR provider call
+    - source and existing output remain unchanged on failure
+    - candidate text contains no credentials or personal absolute paths
+
+evaluation:
+  suite_id: md-import-public-candidate-v1
+  score_scope: structural_readiness
+  claims:
+    utility: false
+  case_portfolio:
+    success: tests/cases/success.yaml
+    failure: tests/cases/failure.yaml
+    high_risk: tests/cases/high-risk.yaml
+  baseline: tests/cases/success.yaml
+  holdout: tests/cases/high-risk.yaml
+  negative_transfer: reject any change that regresses supported conversion, safe failure, source immutability, path privacy, or release boundaries
+  independent_review: owner or an independent reviewer is required before any downstream utility claim
+
+verification:
+  deterministic:
+    - python3 -m unittest discover -s tests -p test_*.py -v
+    - python3 scripts/verify_release.py --json
+  agent_trial:
+    - local DOCX success
+    - local text PDF success
+    - low-text PDF safe failure

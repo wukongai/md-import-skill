@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.1.0rc1 - 2026-08-01
+
+- 增加公开仓库与标准安装入口 `npx skills add wukongai/md-import-skill`。
+- 增加 GitHub Actions 的 Python 3.10/3.12、发行闭包、标准安装副本与真实 DOCX/PDF MUP。
+- 增加普通用户手册封面、安装到 Vault 流程图和能力边界图。
+- 确认 Apache-2.0 公开许可证，并补充 Issue 与安全问题入口。
+
+该版本是可公开安装的 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
+
+## 0.1.0.dev2 - 2026-08-01
+
+- 增加普通用户安装、依赖准备、Obsidian Vault 输出、更新与卸载手册。
+- 增加只读首次环境检查，区分 DOCX、PDF 核心依赖与 MinerU 可选能力。
+- 明确安装 MinerU 不会自动开启 OCR，低文本 PDF 继续安全返回 `OCR_NOT_DELIVERED`。
+- 增加转换完成后通往 Obsidian Media Manager 的独立、显式下一步指引。
+
+该版本仍是 development candidate，不是 RC、Stable 或 Release。
+
+## 0.1.0.dev1 - 2026-07-31
+
+- 增加本地文本 PDF 与 DOCX 转 Markdown 的最小公开单元。
+- 增加 PDF 文本层阈值、扫描件安全停止和稳定退出码。
+- 增加显式输出目录、冲突保护、原子写入与路径脱敏 frontmatter。
+- 增加 clean-room、单元、集成、文档与发行候选验证。
+
+该版本是 development candidate，不是 RC、Stable 或 Release。

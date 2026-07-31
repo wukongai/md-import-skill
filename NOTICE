@@ -1,0 +1,17 @@
+MD Import Skill
+Copyright 2026 MD Import Skill contributors
+
+This release candidate is distributed under the Apache License, Version 2.0.
+
+Documentation illustrations under docs/images were generated for this project
+through the project's approved image-generation workflow and are distributed
+under the same Apache-2.0 terms.
+
+External programs used at runtime are not bundled or redistributed:
+
+- Microsoft MarkItDown, distributed by its publisher under the MIT License.
+- Poppler pdftotext, distributed by its publishers under the GNU General
+  Public License, version 2 or later.
+
+Users install and execute these programs separately. Their names are used only
+to describe interoperability and runtime requirements.

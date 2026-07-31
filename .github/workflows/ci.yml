@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install system and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes poppler-utils
+          python -m pip install --upgrade pip
+          python -m pip install "markitdown[pdf,docx]"
+
+      - name: Run deterministic test suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Verify release file closure
+        run: python scripts/verify_release.py --json
+
+      - name: Install the checked-out Skill with the standard installer
+        if: matrix.python-version == '3.12'
+        run: |
+          mkdir -p "$RUNNER_TEMP/md-import-install-audit"
+          cd "$RUNNER_TEMP/md-import-install-audit"
+          npx --yes skills add "$GITHUB_WORKSPACE" \
+            --skill md-import-skill \
+            --agent codex \
+            --yes \
+            --copy
+          test -f .agents/skills/md-import-skill/SKILL.md
+
+      - name: Run the real DOCX and text-PDF MUP from the installed copy
+        if: matrix.python-version == '3.12'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          cd "$RUNNER_TEMP/md-import-install-audit/.agents/skills/md-import-skill"
+          python -m unittest tests.test_cli.CliTests.test_real_docx_conversion -v
+          python -m unittest tests.test_cli.CliTests.test_real_text_pdf_and_low_text_boundary -v
+
