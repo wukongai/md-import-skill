@@ -6,6 +6,7 @@
 - 增加 GitHub Actions 的 Python 3.10/3.12、发行闭包、标准安装副本与真实 DOCX/PDF MUP。
 - 增加普通用户手册封面、安装到 Vault 流程图和能力边界图。
 - 确认 Apache-2.0 公开许可证，并补充 Issue 与安全问题入口。
+- 修复实际转换后 Python 运行缓存导致 clean-room 测试误报的问题，同时继续阻止缓存或凭证文件进入 Git 跟踪发行内容。
 
 该版本是可公开安装的 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
 
