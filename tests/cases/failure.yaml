@@ -12,3 +12,12 @@ cases:
   - id: empty-conversion
     expected_code: EMPTY_OUTPUT
     output_created: false
+  - id: missing-default-output
+    expected_code: CONFIG_REQUIRED
+    output_created: false
+  - id: missing-mineru
+    expected_code: DEPENDENCY_MISSING
+    output_created: false
+  - id: ambiguous-mineru-output
+    expected_code: MINERU_OUTPUT_AMBIGUOUS
+    output_created: false

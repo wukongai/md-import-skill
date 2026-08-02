@@ -12,6 +12,9 @@ External programs used at runtime are not bundled or redistributed:
 - Microsoft MarkItDown, distributed by its publisher under the MIT License.
 - Poppler pdftotext, distributed by its publishers under the GNU General
   Public License, version 2 or later.
+- MinerU, distributed by OpenDataLab under the MinerU Open Source License
+  (Apache-2.0 based with additional conditions).
 
-Users install and execute these programs separately. Their names are used only
-to describe interoperability and runtime requirements.
+Users install and execute these programs and MinerU models separately. They are
+not bundled, modified, or redistributed by this repository. Their names are
+used only to describe interoperability and runtime requirements.

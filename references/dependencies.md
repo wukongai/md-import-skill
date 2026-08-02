@@ -2,39 +2,61 @@
 
 ## Agent 安装原则
 
-普通用户不需要手动输入安装命令。Agent 先运行只读环境检查；缺少依赖时，先说明安装对象、用途、官方来源、联网、写入范围和复检方式。只有获得用户明确确认后，才由 Agent 代为安装。
+你不需要手动输入依赖命令。Agent 先运行只读环境检查；缺少依赖时，先说明安装对象、用途、官方来源、联网、模型、磁盘、硬件、写入范围和复检方式。只有获得用户明确确认后，才由 Agent 代为安装。
 
-不得静默安装、写入凭证、默认全局安装 Skill，或把外部程序复制进本发行包。安装阶段可能联网；PDF/DOCX 转换运行时仍保持离线。
+不得静默安装、写入凭证、修改代理、绑定私人模型源、默认全局安装 Skill，或把外部程序复制进本发行包。
 
 ## Python
 
-需要 Python 3.10 或更高版本。运行时代码只使用 Python 标准库。缺少合适的 Python 时，Agent 应停止并让用户选择官方安装方式，不能自行替换系统 Python。
+需要 Python 3.10 或更高版本。运行时代码只使用 Python 标准库。缺少合适版本时应停止，让用户选择 Python 官方安装方式。
 
-## MarkItDown
+## Microsoft MarkItDown
 
-DOCX 与文本 PDF 转换使用外部 `markitdown` 命令。安装和版本要求以 [Microsoft MarkItDown 官方仓库](https://github.com/microsoft/markitdown) 为准。
+DOCX 与文本型 PDF 使用外部 `markitdown` 命令。安装和版本要求以 [Microsoft MarkItDown 官方仓库](https://github.com/microsoft/markitdown) 为准。
 
-Agent 应优先建立项目隔离的 Python 虚拟环境，再安装当前交付格式所需的 `markitdown[pdf,docx]`。启动转换时必须让该环境中的 `markitdown` 位于 `PATH`。候选不启用第三方插件或网络 Provider。
-
-缺失时返回 `DEPENDENCY_MISSING`。环境检查本身始终只读；用户确认后才进入独立的依赖安装动作，安装结束后重新运行环境检查。
+官方提供 `markitdown[pdf,docx]` 等可选依赖组合。Agent 应优先使用项目隔离环境，安装后复检 `markitdown` 是否进入当前执行环境的 `PATH`。
 
 ## Poppler `pdftotext`
 
-PDF 输入还需要外部 `pdftotext`，用于读取前五页文本层。Agent 应识别操作系统，说明将使用的官方或系统包管理器来源，得到用户确认后安装 Poppler，再复检 `pdftotext` 是否进入 `PATH`。
+PDF 的 `auto` 模式使用 `pdftotext` 读取前五页文字层：
 
-少于 200 个字符时停止，不调用 OCR。DOCX 不需要 Poppler。
+- 少于 200 个字符：自动路由到 MinerU；
+- 不少于 200 个字符：优先路由到 MarkItDown。
 
-## MinerU（可选外部工具）
+强制 `--engine markitdown` 或 `--engine mineru` 时不需要这次探测。DOCX 也不需要 Poppler。
 
-MinerU 只作为扫描版 PDF 的外部可选路径，不是本候选的依赖或已接入 Provider。安装要求以 [MinerU 官方仓库](https://github.com/opendatalab/MinerU) 为准。
+## MinerU
 
-Agent 必须先说明系统兼容性、Python 版本、联网、模型、磁盘、内存与硬件成本；获得用户明确确认后，再按官方方案建立独立环境。安装完成后由 Agent 独立调用 MinerU，并让用户检查生成结果。
+扫描件、复杂版面和 MarkItDown 异常回退使用 MinerU 外部依赖。安装、系统要求和命令参数以 [MinerU 官方仓库](https://github.com/opendatalab/MinerU) 为准。
 
-安装 MinerU 不会自动切换 MD Import 的 OCR；低文本 PDF 仍返回 `OCR_NOT_DELIVERED`。自动路由是未来功能，不得描述成当前已交付能力。
+当前官方本地 CLI 入口为：
+
+```bash
+mineru -p "<input.pdf>" -o "<output-directory>" -b pipeline
+```
+
+MD Import 默认使用 MinerU 官方支持的 `pipeline` 后端，这与原版的稳定转换路径一致，也避免 MinerU 3.x 默认新后端在未说明时下载另一套大型模型。Agent 必须在安装或切换后端前说明：
+
+- 支持的操作系统和 Python 版本；
+- 联网与模型下载；
+- 内存、磁盘和 GPU / Apple Silicon 要求；
+- 首次启动耗时；
+- 安装的隔离环境和回滚方法。
+
+MinerU 是 MD Import 自动路由中已接入的外部依赖，但本仓库不打包、不修改、不再分发 MinerU，也不固定私人代理或模型镜像。`pipeline` 模型未缓存时仍可能下载；应按 MinerU 官方模型源说明和当前网络环境处理。
+
+## 自动路由依赖矩阵
+
+| 输入 / 模式 | MarkItDown | pdftotext | MinerU |
+|---|---:|---:|---:|
+| DOCX | 必需 | 不需要 | 不需要 |
+| PDF `auto` | 必需 | 必需 | 必需 |
+| PDF `markitdown` | 必需 | 不需要 | 结果异常回退时需要 |
+| PDF `mineru` | 不需要 | 不需要 | 必需 |
 
 ## 高级命令参考
 
-下面是 Agent 可能采用的命令示例，普通用户不需要手动执行：
+下面是 Agent 可能采用的示例，执行前仍需确认影响：
 
 ```bash
 python3 -m venv .venv
@@ -55,8 +77,8 @@ Debian/Ubuntu：
 sudo apt install poppler-utils
 ```
 
-MinerU 的安装命令不得脱离官方当前说明单独承诺；Agent 每次安装前都应核对官方仓库。
+MinerU 的安装命令必须在操作时重新核对官方当前说明，不把旧命令当成永久契约。
 
 ## 许可证边界
 
-MarkItDown、Poppler 和用户选择的 MinerU 都是外部程序，本候选不打包、不修改、不再分发。MarkItDown 和 Poppler 的第三方说明记录在根目录 `NOTICE`；MinerU 不是发行依赖。
+MarkItDown、Poppler 和 MinerU 都是外部程序。MD Import 只通过命令行调用它们，不把其代码或模型纳入本发行包。第三方说明见根目录 `NOTICE`。

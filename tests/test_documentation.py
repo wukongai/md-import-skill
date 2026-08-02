@@ -26,12 +26,12 @@ class DocumentationTests(unittest.TestCase):
             (ROOT / name).read_text(encoding="utf-8")
             for name in ("README.md", "SKILL.md", "skill.contract.yaml")
         ).lower()
-        for marker in ("built-in", "optional-provider", "contract-only", "planned"):
+        for marker in ("built-in", "external-runtime", "planned"):
             self.assertIn(marker, corpus)
         self.assertIn("text pdf", corpus)
         self.assertIn("docx", corpus)
         self.assertIn("ocr", corpus)
-        self.assertIn("not delivered", corpus)
+        self.assertIn("automatic", corpus)
 
     def test_docs_preserve_release_stop_point(self) -> None:
         corpus = "\n".join(
@@ -70,6 +70,9 @@ class DocumentationTests(unittest.TestCase):
             "MarkItDown",
             "Obsidian",
             "Vault",
+            "默认目录",
+            "自动",
+            "MinerU",
             "--output-dir",
             "完成后检查",
             "更新",
@@ -116,9 +119,9 @@ class DocumentationTests(unittest.TestCase):
         install_start = guide.index("## 2. 安装 MD Import")
         conversion_start = guide.index("## 3. 一句话转换")
         install_section = guide[install_start:conversion_start]
-        self.assertNotIn("MarkItDown", install_section)
-        self.assertNotIn("Poppler", install_section)
         self.assertNotIn("不要全局安装", install_section)
+        self.assertNotIn("```bash", install_section)
+        self.assertIn("Agent 的提示", install_section)
 
         self.assertNotIn("用户只提出一次目标", guide)
         self.assertNotRegex(guide, re.compile(r"普通用户|用户显式|用户明确|用户数据"))
@@ -147,8 +150,8 @@ class DocumentationTests(unittest.TestCase):
             "用户明确确认",
             "Microsoft MarkItDown 官方仓库",
             "MinerU 官方仓库",
-            "独立调用",
-            "不会自动切换",
+            "自动路由",
+            "不打包",
         )
         missing = [fragment for fragment in required_fragments if fragment not in guide]
         self.assertEqual(missing, [], f"missing dependency boundary fragments: {missing}")
@@ -182,7 +185,7 @@ class DocumentationTests(unittest.TestCase):
                 self.assertIn(image, guide)
                 self.assertTrue((ROOT / image).is_file())
 
-    def test_mineru_is_optional_and_not_claimed_as_integrated_ocr(self) -> None:
+    def test_mineru_is_an_integrated_external_runtime_for_automatic_ocr(self) -> None:
         corpus = "\n".join(
             (ROOT / name).read_text(encoding="utf-8")
             for name in (
@@ -193,11 +196,10 @@ class DocumentationTests(unittest.TestCase):
             )
         )
         self.assertIn("MinerU", corpus)
-        self.assertRegex(corpus, re.compile(r"可选|optional", re.IGNORECASE))
-        self.assertIn("不会自动", corpus)
-        self.assertIn("OCR_NOT_DELIVERED", corpus)
+        self.assertRegex(corpus, re.compile(r"自动.*MinerU|MinerU.*自动", re.IGNORECASE))
+        self.assertNotIn("OCR_NOT_DELIVERED", corpus)
         self.assertIn("github.com/opendatalab/MinerU", corpus)
-        self.assertIn("独立调用", corpus)
+        self.assertIn("外部依赖", corpus)
 
     def test_unreleased_media_manager_is_only_a_final_plugin_preview(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")

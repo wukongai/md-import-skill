@@ -3,15 +3,15 @@ name: md-import-skill
 kind: atomic
 owner: public-release-owner
 status: release-candidate
-version: 0.1.0rc4
+version: 0.1.0rc5
 maturity: release-candidate
 
 triggers:
   positive:
-    - convert a local text PDF to Markdown
+    - automatically convert a local PDF to Markdown
+    - OCR a scanned local PDF into Markdown
     - convert a local DOCX to Markdown
   negative:
-    - OCR a scanned PDF
     - convert a URL or unsupported document type
     - upload or publish converted content
 
@@ -20,8 +20,13 @@ inputs:
     - name: source
       type: local-file
       formats: [pdf, docx]
+  configured_or_explicit:
     - name: output_dir
-      type: explicit-local-directory
+      type: vault-relative-or-explicit-local-directory
+  optional:
+    - name: engine
+      values: [auto, markitdown, mineru]
+      default: auto
 
 outputs:
   - type: markdown-file
@@ -29,21 +34,24 @@ outputs:
     frontmatter:
       source_path_policy: basename-only
       fields: [source, source_type, engine, created, tags]
+  - type: local-assets-directory
+    condition: MinerU extracted images
+    conflict_policy: fail
 
 stops:
   - name: invalid-input
     condition: source is a URL, directory, missing file, or unsupported format
-  - name: ocr-not-delivered
-    condition: the first five PDF pages expose fewer than 200 text characters
+  - name: configuration-required
+    condition: neither an explicit output directory nor a saved Vault default exists
   - name: dependency-failure
-    condition: markitdown or pdftotext is missing or fails
+    condition: the selected MarkItDown, pdftotext, or MinerU command is missing or fails
   - name: output-conflict
-    condition: the destination Markdown already exists
+    condition: the destination Markdown or asset directory already exists
   - name: release-not-authorized
     condition: public remote, push, tag, or Release lacks separate confirmation
 
 forbidden:
-  - conversion-runtime-network-access
+  - conversion-runtime-upload
   - credential-access
   - source-deletion
   - source-modification
@@ -56,16 +64,18 @@ forbidden:
 
 capabilities:
   built-in:
-    - text-pdf-conversion
+    - automatic-pdf-routing
+    - markitdown-short-output-fallback
     - docx-conversion
-    - pdf-text-layer-probe
-    - atomic-output
+    - one-time-default-output-directory
+    - mineru-local-image-preservation
+    - atomic-markdown-output
     - conflict-protection
-  optional-provider: []
-  contract-only:
-    - scanned-pdf-ocr-boundary
+  external-runtime:
+    - markitdown
+    - poppler-pdftotext
+    - mineru
   planned:
-    - scanned-pdf-ocr-provider
     - pptx
     - xlsx
     - epub
@@ -74,37 +84,43 @@ capabilities:
     - upload-integrations
 
 workflow:
-  - use an Agent-first natural-language entry for ordinary users
-  - run a read-only environment check before conversion
-  - preview external dependency source, network, and write scope
+  - use an Agent-first natural-language entry
+  - ask once for a Vault-relative default output directory when configuration is absent
+  - run a read-only environment check
+  - preview dependency source, network, model, disk, and write scope
   - obtain explicit user confirmation before an Agent installs dependencies
-  - rerun the environment check after dependency installation
-  - validate local input and supported extension
-  - probe first five PDF pages when source is PDF
-  - stop when PDF text count is below 200
-  - convert to a temporary Markdown file
+  - rerun the environment check after installation
+  - validate local input
+  - automatically route PDF by the first five pages at a 200-character threshold
+  - fall back from MarkItDown to MinerU below 100 output bytes
+  - preserve MinerU images in a local relative asset directory
   - validate non-empty output and render generic frontmatter
-  - atomically create a new destination file
-  - report stable success or failure code
+  - create new destinations without overwrite
+  - report the actual engine and fallback state
 
 failure_contract:
   no_partial_success: true
   source_immutable: true
   output_overwrite: forbidden
-  low_text_pdf: OCR_NOT_DELIVERED
+  missing_configuration: CONFIG_REQUIRED
   dependency_failure: DEPENDENCY_MISSING
+  mineru_output_missing: MINERU_OUTPUT_NOT_FOUND
   empty_output: EMPTY_OUTPUT
 
 side_effects:
   allowed:
-    - create explicit output directory
+    - create Vault-local .md-import/config.json after the user chooses a default
+    - create output directory
     - create one Markdown output
+    - create one local asset directory when MinerU extracts images
     - create and clean candidate-owned temporary files
+    - let official MinerU start its documented local service
   forbidden:
-    - conversion runtime network access
+    - upload
     - credential access
     - source deletion
     - source modification
+    - private integration calls
     - public remote creation
     - push
     - tag
@@ -118,9 +134,9 @@ installation_guidance:
     network_after_confirmation: allowed
     bundle_external_programs: forbidden
   mineru:
-    status: external-contract-only
-    automatic_routing: false
-    invocation: separate
+    status: external-runtime
+    automatic_routing: true
+    official_cli: "mineru -p <input> -o <output> -b pipeline"
 
 tests:
   regression_cases:
@@ -129,12 +145,13 @@ tests:
     - tests/cases/high-risk.yaml
   security_cases:
     - URL input is rejected before any network request
-    - low-text PDF stops without an OCR provider call
+    - low-text PDF selects MinerU
+    - short MarkItDown PDF output falls back to MinerU
     - source and existing output remain unchanged on failure
     - candidate text contains no credentials or personal absolute paths
 
 evaluation:
-  suite_id: md-import-public-candidate-v1
+  suite_id: md-import-public-candidate-v2
   score_scope: structural_readiness
   claims:
     utility: false
@@ -144,8 +161,8 @@ evaluation:
     high_risk: tests/cases/high-risk.yaml
   baseline: tests/cases/success.yaml
   holdout: tests/cases/high-risk.yaml
-  negative_transfer: reject any change that regresses supported conversion, safe failure, source immutability, path privacy, or release boundaries
-  independent_review: owner or an independent reviewer is required before any downstream utility claim
+  negative_transfer: reject capability loss in automatic routing, fallback, default directory, local images, source immutability, path privacy, or release boundaries
+  independent_review: owner or an independent reviewer is required before downstream utility claims
 
 verification:
   deterministic:
@@ -153,5 +170,6 @@ verification:
     - python3 scripts/verify_release.py --json
   agent_trial:
     - local DOCX success
-    - local text PDF success
-    - low-text PDF safe failure
+    - local text PDF routes to MarkItDown
+    - local scanned PDF routes to MinerU
+    - MarkItDown short output falls back to MinerU

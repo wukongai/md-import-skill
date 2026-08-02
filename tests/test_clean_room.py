@@ -90,7 +90,6 @@ class CleanRoomTests(unittest.TestCase):
             r"\bossutil\b",
             r"\bfeishu\b",
             r"\bmedia[_ -]?manager\b",
-            r"\bmineru\b",
             r"\.unlink\(",
             r"\brmtree\(",
             r"shell\s*=\s*True",
@@ -98,6 +97,18 @@ class CleanRoomTests(unittest.TestCase):
         for pattern in forbidden:
             with self.subTest(pattern=pattern):
                 self.assertIsNone(re.search(pattern, runtime, re.IGNORECASE))
+
+        self.assertIn("mineru", runtime.lower())
+        for private_pattern in (
+            r"modelscope",
+            r"my-mediacenter",
+            r"oss_url",
+            r"resource.?card",
+        ):
+            with self.subTest(private_pattern=private_pattern):
+                self.assertIsNone(
+                    re.search(private_pattern, runtime, re.IGNORECASE)
+                )
 
     def test_publication_assets_are_local_and_do_not_reference_private_sources(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")

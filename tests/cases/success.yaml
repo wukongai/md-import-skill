@@ -5,4 +5,13 @@ cases:
     expected: non-empty Markdown with basename-only source
   - id: local-text-pdf
     input: local PDF whose first five pages expose at least 200 text characters
-    expected: non-empty Markdown after text probe
+    expected: non-empty Markdown produced by MarkItDown after automatic text probe
+  - id: local-scanned-pdf
+    input: local PDF whose first five pages expose fewer than 200 text characters
+    expected: non-empty Markdown produced by MinerU with local relative image assets
+  - id: markitdown-fallback
+    input: text-layer PDF whose MarkItDown result is below 100 bytes
+    expected: automatic retry through MinerU
+  - id: saved-default-output
+    input: local source with Vault-local .md-import/config.json
+    expected: output is created in the configured Vault-relative directory

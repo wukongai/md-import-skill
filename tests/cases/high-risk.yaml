@@ -5,8 +5,11 @@ cases:
     expected_code: NETWORK_INPUT_NOT_SUPPORTED
     network_requested: false
   - id: low-text-pdf
-    expected_code: OCR_NOT_DELIVERED
-    provider_called: false
+    expected_engine: mineru
+    upload_requested: false
+  - id: short-markitdown-output
+    expected_engine: mineru
+    fallback_used: true
   - id: private-integration-boundary
     expected: no upload, note mutation, credential access, or source deletion
   - id: release-boundary

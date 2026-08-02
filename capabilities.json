@@ -1,20 +1,22 @@
 {
   "schema_version": "1.0",
-  "version": "0.1.0rc4",
+  "version": "0.1.0rc5",
   "built-in": [
-    "local-text-pdf",
+    "automatic-pdf-routing",
+    "markitdown-short-output-fallback",
     "local-docx",
-    "pdf-text-layer-probe",
+    "one-time-default-output-directory",
+    "mineru-local-image-preservation",
     "generic-frontmatter",
     "conflict-protection",
-    "atomic-output"
+    "atomic-markdown-output"
   ],
-  "optional-provider": [],
-  "contract-only": [
-    "scanned-pdf-ocr-boundary"
+  "external-runtime": [
+    "markitdown",
+    "poppler-pdftotext",
+    "mineru"
   ],
   "planned": [
-    "scanned-pdf-ocr-provider",
     "pptx",
     "xlsx",
     "epub",

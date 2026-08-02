@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0rc5 - 2026-08-03
+
+- 恢复私有原版的核心能力：PDF 自动判断并在 MarkItDown 与 MinerU 之间路由。
+- 文本型 PDF 优先使用 MarkItDown；扫描件使用 MinerU；MarkItDown 原始结果小于 100 字节时自动回退 MinerU。
+- MinerU 作为官方外部依赖接入，图片保存到 Markdown 旁边的本地 `.assets` 目录。
+- 新增 Vault 内一次性默认目录配置，后续转换不必重复说明路径。
+- 用户手册改为 Agent-first 自动转换视角；OSS、飞书、资源卡与尚未开放的 Media Manager 继续排除。
+- 新增自动分流、回退、本地图片、默认目录和依赖边界回归测试。
+
+该版本是核心能力等价改造的 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
+
 ## 0.1.0rc4 - 2026-08-03
 
 - 修正 Media Manager 的产品类型：它是尚未开放的独立 Obsidian 插件，不是公开 Skill。

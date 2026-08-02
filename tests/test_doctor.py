@@ -18,7 +18,7 @@ class EnvironmentDoctorTests(unittest.TestCase):
             check=False,
         )
 
-    def test_doctor_is_read_only_and_reports_only_delivered_dependencies(self) -> None:
+    def test_doctor_is_read_only_and_reports_full_auto_pdf_dependencies(self) -> None:
         result = self.run_doctor("--format", "all", "--json")
         self.assertIn(result.returncode, (0, 3), result.stderr)
         payload = json.loads(result.stdout)
@@ -32,7 +32,7 @@ class EnvironmentDoctorTests(unittest.TestCase):
         self.assertTrue(checks["python"]["required"])
         self.assertTrue(checks["markitdown"]["required"])
         self.assertTrue(checks["pdftotext"]["required"])
-        self.assertNotIn("mineru", checks)
+        self.assertTrue(checks["mineru"]["required"])
 
     def test_docx_check_does_not_require_pdftotext(self) -> None:
         result = self.run_doctor("--format", "docx", "--json")
@@ -41,14 +41,28 @@ class EnvironmentDoctorTests(unittest.TestCase):
         checks = {item["id"]: item for item in payload["checks"]}
         self.assertFalse(checks["pdftotext"]["required"])
         self.assertFalse(checks["pdftotext"]["blocking"])
+        self.assertFalse(checks["mineru"]["required"])
 
     def test_human_output_gives_recheck_and_install_guidance(self) -> None:
         result = self.run_doctor("--format", "pdf")
         self.assertIn(result.returncode, (0, 3), result.stderr)
         corpus = result.stdout + result.stderr
-        self.assertIn("check_environment.py --format pdf", corpus)
+        self.assertIn("check_environment.py --format pdf --engine auto", corpus)
         self.assertIn("references/dependencies.md", corpus)
-        self.assertNotIn("MinerU", corpus)
+        self.assertIn("MinerU", corpus)
+
+    def test_forced_markitdown_does_not_require_mineru(self) -> None:
+        result = self.run_doctor(
+            "--format",
+            "pdf",
+            "--engine",
+            "markitdown",
+            "--json",
+        )
+        self.assertIn(result.returncode, (0, 3), result.stderr)
+        checks = {item["id"]: item for item in json.loads(result.stdout)["checks"]}
+        self.assertFalse(checks["mineru"]["required"])
+        self.assertFalse(checks["pdftotext"]["required"])
 
 if __name__ == "__main__":
     unittest.main()

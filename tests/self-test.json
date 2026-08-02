@@ -11,12 +11,12 @@
       "timeout_seconds": 10
     },
     {
-      "id": "cli-requires-input",
+      "id": "cli-requires-source",
       "script": "scripts/md_import.py",
       "expected_exit": 2,
       "stderr_contains": [
         "usage:",
-        "--output-dir"
+        "source"
       ],
       "timeout_seconds": 10
     },
@@ -27,6 +27,7 @@
       "stdout_contains": [
         "MD_IMPORT_ENVIRONMENT_NEEDS_SETUP",
         "Install:",
+        "MinerU",
         "references/dependencies.md"
       ],
       "timeout_seconds": 10

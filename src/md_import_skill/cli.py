@@ -7,22 +7,33 @@ import json
 import sys
 from pathlib import Path
 
+from .config import resolve_output_directory
 from .conversion import convert_document
-from .routing import ImportFailure
+from .routing import Engine, ImportFailure
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="md-import",
-        description="Convert a local text PDF or DOCX to Markdown.",
+        description="Automatically convert a local PDF or DOCX to Markdown.",
         allow_abbrev=False,
     )
     parser.add_argument("source", help="Local .pdf or .docx file")
     parser.add_argument(
         "--output-dir",
         type=Path,
-        required=True,
-        help="Explicit directory for the generated Markdown file",
+        help="Output directory; overrides the Vault-local saved default",
+    )
+    parser.add_argument(
+        "--vault-root",
+        type=Path,
+        help="Vault root containing .md-import/config.json (default: current directory)",
+    )
+    parser.add_argument(
+        "--engine",
+        choices=tuple(engine.value for engine in Engine),
+        default=Engine.AUTO.value,
+        help="PDF engine override (default: automatic routing)",
     )
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
     return parser
@@ -42,7 +53,12 @@ def _emit(payload: dict[str, object], *, as_json: bool, error: bool) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
-        result = convert_document(args.source, args.output_dir)
+        output_dir = resolve_output_directory(args.output_dir, args.vault_root)
+        result = convert_document(
+            args.source,
+            output_dir,
+            engine=args.engine,
+        )
     except ImportFailure as exc:
         _emit(
             {
@@ -62,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
             "source_type": result.source_type,
             "engine": result.engine,
             "output": str(result.output),
+            "assets": str(result.assets) if result.assets else None,
+            "fallback_used": result.fallback_used,
         },
         as_json=args.json,
         error=False,

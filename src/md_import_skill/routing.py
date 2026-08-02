@@ -1,9 +1,10 @@
-"""Input routing and PDF text-layer checks."""
+"""Input validation and deterministic PDF engine routing."""
 
 from __future__ import annotations
 
 import subprocess
 import re
+from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 from typing import Callable, Sequence
@@ -15,6 +16,18 @@ PDF_TEXT_THRESHOLD = 200
 class SourceKind(str, Enum):
     PDF = "pdf"
     DOCX = "docx"
+
+
+class Engine(str, Enum):
+    AUTO = "auto"
+    MARKITDOWN = "markitdown"
+    MINERU = "mineru"
+
+
+@dataclass(frozen=True)
+class RoutingDecision:
+    engine: Engine
+    pdf_text_characters: int | None = None
 
 
 class ImportFailure(RuntimeError):
@@ -85,7 +98,7 @@ def _run_text_command(
         ) from exc
 
 
-def ensure_pdf_has_text(
+def probe_pdf_text(
     source: Path,
     *,
     runner: CommandRunner = subprocess.run,
@@ -103,13 +116,42 @@ def ensure_pdf_has_text(
             3,
         )
     text_count = len((process.stdout or "").strip())
-    if text_count < threshold:
-        raise ImportFailure(
-            "OCR_NOT_DELIVERED",
-            (
-                f"PDF text probe found {text_count} characters; at least {threshold} "
-                "are required. Scanned-PDF OCR is planned and not delivered."
-            ),
-            4,
-        )
     return text_count
+
+
+def choose_engine(
+    source: Path,
+    kind: SourceKind,
+    *,
+    requested: Engine | str = Engine.AUTO,
+    runner: CommandRunner = subprocess.run,
+    threshold: int = PDF_TEXT_THRESHOLD,
+) -> RoutingDecision:
+    try:
+        engine = requested if isinstance(requested, Engine) else Engine(requested)
+    except ValueError as exc:
+        raise ImportFailure(
+            "INVALID_ENGINE",
+            f"Engine must be one of: auto, markitdown, mineru; got {requested!r}",
+            2,
+        ) from exc
+
+    if kind is SourceKind.DOCX:
+        if engine is Engine.MINERU:
+            raise ImportFailure(
+                "UNSUPPORTED_ENGINE_FOR_FORMAT",
+                "DOCX conversion uses MarkItDown; MinerU override is only supported for PDF.",
+                2,
+            )
+        return RoutingDecision(Engine.MARKITDOWN)
+
+    if engine is not Engine.AUTO:
+        return RoutingDecision(engine)
+
+    count = probe_pdf_text(source, runner=runner, threshold=threshold)
+    selected = Engine.MINERU if count < threshold else Engine.MARKITDOWN
+    return RoutingDecision(selected, pdf_text_characters=count)
+
+
+# Compatibility alias for callers that only need the probe count.
+ensure_pdf_has_text = probe_pdf_text

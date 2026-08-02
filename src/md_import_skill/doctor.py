@@ -23,12 +23,14 @@ def _install_hints() -> dict[str, str]:
         "python": "Install Python 3.10 or newer, then rerun this check.",
         "markitdown": "python3 -m pip install 'markitdown[pdf,docx]'",
         "pdftotext": poppler,
+        "mineru": "Follow https://github.com/opendatalab/MinerU and install 'mineru[all]' in an isolated environment.",
     }
 
 
 def inspect_environment(
     source_format: str,
     *,
+    engine: str = "auto",
     which: Which = shutil.which,
 ) -> dict[str, object]:
     """Return diagnostics without installing packages, networking, or writing files."""
@@ -36,6 +38,10 @@ def inspect_environment(
     hints = _install_hints()
     python_ready = sys.version_info >= (3, 10)
     needs_pdf = source_format in {"pdf", "all"}
+    needs_docx = source_format in {"docx", "all"}
+    needs_markitdown = needs_docx or (needs_pdf and engine in {"auto", "markitdown"})
+    needs_pdftotext = needs_pdf and engine == "auto"
+    needs_mineru = needs_pdf and engine in {"auto", "mineru"}
     checks: list[dict[str, object]] = [
         {
             "id": "python",
@@ -50,33 +56,44 @@ def inspect_environment(
         {
             "id": "markitdown",
             "label": "MarkItDown",
-            "required": True,
+            "required": needs_markitdown,
             "installed": which("markitdown") is not None,
-            "blocking": which("markitdown") is None,
+            "blocking": needs_markitdown and which("markitdown") is None,
             "path": which("markitdown"),
             "install_hint": hints["markitdown"],
-            "note": "Required for delivered DOCX and text-PDF conversion.",
+            "note": "Fast converter for DOCX and text-layer PDFs.",
         },
         {
             "id": "pdftotext",
             "label": "Poppler pdftotext",
-            "required": needs_pdf,
+            "required": needs_pdftotext,
             "installed": which("pdftotext") is not None,
-            "blocking": needs_pdf and which("pdftotext") is None,
+            "blocking": needs_pdftotext and which("pdftotext") is None,
             "path": which("pdftotext"),
             "install_hint": hints["pdftotext"],
-            "note": "Required only when PDF input must be checked for a text layer.",
+            "note": "Required for automatic PDF engine routing.",
+        },
+        {
+            "id": "mineru",
+            "label": "MinerU",
+            "required": needs_mineru,
+            "installed": which("mineru") is not None,
+            "blocking": needs_mineru and which("mineru") is None,
+            "path": which("mineru"),
+            "install_hint": hints["mineru"],
+            "note": "Complex-layout and scanned-PDF conversion engine.",
         },
     ]
     ready = not any(bool(item["blocking"]) for item in checks)
     return {
         "status": "ready" if ready else "needs_setup",
         "format": source_format,
+        "engine": engine,
         "network_requests": False,
         "changes_made": False,
         "checks": checks,
         "next_step": (
-            "Run scripts/md_import.py with an explicit --output-dir."
+            "Configure the default output once, then run scripts/md_import.py."
             if ready
             else "Follow references/dependencies.md, then rerun the same check."
         ),
@@ -106,7 +123,7 @@ def _render_human(payload: dict[str, object]) -> str:
             "Guide: references/dependencies.md",
             (
                 "Recheck: python3 scripts/check_environment.py "
-                f"--format {payload['format']}"
+                f"--format {payload['format']} --engine {payload['engine']}"
             ),
         ]
     )
@@ -124,9 +141,15 @@ def main(argv: list[str] | None = None) -> int:
         default="all",
         help="Dependency set to check",
     )
+    parser.add_argument(
+        "--engine",
+        choices=("auto", "markitdown", "mineru"),
+        default="auto",
+        help="Dependency profile for PDF conversion",
+    )
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
-    payload = inspect_environment(args.format)
+    payload = inspect_environment(args.format, engine=args.engine)
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:

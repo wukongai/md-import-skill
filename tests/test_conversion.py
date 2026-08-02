@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from md_import_skill.conversion import convert_document
-from md_import_skill.routing import ImportFailure
+from md_import_skill.routing import Engine, ImportFailure
 
 
 class ConversionTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class ConversionTests(unittest.TestCase):
             if args[0] == "pdftotext":
                 return subprocess.CompletedProcess(args, 0, stdout="T" * 250, stderr="")
             output = Path(args[args.index("-o") + 1])
-            output.write_text("PDF body", encoding="utf-8")
+            output.write_text("PDF body " * 20, encoding="utf-8")
             return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
 
         with tempfile.TemporaryDirectory() as folder:
@@ -49,6 +49,111 @@ class ConversionTests(unittest.TestCase):
             source.write_bytes(b"%PDF")
             convert_document(source, root / "out", runner=runner)
             self.assertEqual([call[0] for call in calls], ["pdftotext", "markitdown"])
+
+    def test_low_text_pdf_uses_mineru_and_preserves_local_images(self) -> None:
+        calls: list[list[str]] = []
+
+        def runner(args, **kwargs):
+            calls.append(args)
+            if args[0] == "pdftotext":
+                return subprocess.CompletedProcess(args, 0, stdout="scan", stderr="")
+            mineru_root = Path(args[args.index("-o") + 1])
+            generated = mineru_root / "paper" / "auto"
+            (generated / "images").mkdir(parents=True)
+            (generated / "images" / "figure.jpg").write_bytes(b"image")
+            (generated / "paper.md").write_text(
+                "# OCR result\n\n![](images/figure.jpg)\n",
+                encoding="utf-8",
+            )
+            return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "paper.pdf"
+            source.write_bytes(b"%PDF")
+            result = convert_document(
+                source,
+                root / "out",
+                runner=runner,
+                date_prefix="2026-08-03",
+            )
+            self.assertEqual(result.engine, "mineru")
+            self.assertEqual([call[0] for call in calls], ["pdftotext", "mineru"])
+            self.assertIn("-b", calls[1])
+            self.assertEqual(calls[1][calls[1].index("-b") + 1], "pipeline")
+            body = result.output.read_text(encoding="utf-8")
+            self.assertIn("2026-08-03-paper.assets/figure.jpg", body)
+            self.assertEqual(
+                (root / "out" / "2026-08-03-paper.assets" / "figure.jpg").read_bytes(),
+                b"image",
+            )
+
+    def test_short_markitdown_pdf_falls_back_to_mineru(self) -> None:
+        calls: list[list[str]] = []
+
+        def runner(args, **kwargs):
+            calls.append(args)
+            if args[0] == "pdftotext":
+                return subprocess.CompletedProcess(args, 0, stdout="T" * 250, stderr="")
+            if args[0] == "markitdown":
+                Path(args[args.index("-o") + 1]).write_text("tiny", encoding="utf-8")
+                return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+            mineru_root = Path(args[args.index("-o") + 1])
+            generated = mineru_root / "paper" / "auto"
+            generated.mkdir(parents=True)
+            (generated / "paper.md").write_text("# Recovered by MinerU\n", encoding="utf-8")
+            return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "paper.pdf"
+            source.write_bytes(b"%PDF")
+            result = convert_document(source, root / "out", runner=runner)
+            self.assertEqual(result.engine, "mineru")
+            self.assertTrue(result.fallback_used)
+            self.assertEqual(
+                [call[0] for call in calls],
+                ["pdftotext", "markitdown", "mineru"],
+            )
+
+    def test_explicit_engine_override_skips_pdf_probe(self) -> None:
+        calls: list[list[str]] = []
+
+        def runner(args, **kwargs):
+            calls.append(args)
+            mineru_root = Path(args[args.index("-o") + 1])
+            generated = mineru_root / "paper" / "auto"
+            generated.mkdir(parents=True)
+            (generated / "paper.md").write_text("# Forced\n", encoding="utf-8")
+            return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "paper.pdf"
+            source.write_bytes(b"%PDF")
+            result = convert_document(
+                source,
+                root / "out",
+                engine=Engine.MINERU,
+                runner=runner,
+            )
+            self.assertEqual(result.engine, "mineru")
+            self.assertEqual([call[0] for call in calls], ["mineru"])
+
+    def test_missing_mineru_fails_without_partial_output(self) -> None:
+        def runner(args, **kwargs):
+            if args[0] == "pdftotext":
+                return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
+            raise FileNotFoundError("mineru")
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "paper.pdf"
+            source.write_bytes(b"%PDF")
+            with self.assertRaises(ImportFailure) as raised:
+                convert_document(source, root / "out", runner=runner)
+            self.assertEqual(raised.exception.code, "DEPENDENCY_MISSING")
+            self.assertFalse(list((root / "out").glob("*.md")))
 
     def test_existing_output_is_never_overwritten(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

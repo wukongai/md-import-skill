@@ -1,4 +1,4 @@
 schema_version: "1.0"
 display_name: MD Import
-short_description: Convert local text PDF or DOCX files to path-safe Markdown.
-default_prompt: Help the user install MD Import at project scope or convert a supplied local text PDF or DOCX into an explicit Vault directory. Check dependencies first, explain installation impact, obtain confirmation before installing external tools, preserve the source, and stop safely on scanned inputs.
+short_description: Automatically convert local PDF or DOCX files to path-safe Markdown.
+default_prompt: Help install MD Import at project scope or convert a supplied local PDF or DOCX. Ask once for a default Vault directory, check dependencies, explain installation impact, obtain confirmation before installing external tools, route text PDFs to MarkItDown and scanned or complex PDFs to MinerU, preserve the source, and report the actual engine.
