@@ -39,13 +39,9 @@
 | PPT / Excel / EPub / web / YouTube | planned |
 | 上传、资源卡、Media Manager 联动 | planned |
 
-## 依赖边界
+## 安装说明
 
-- [Microsoft MarkItDown](https://github.com/microsoft/markitdown)：Word 和文本型 PDF 的快速转换；
-- Poppler `pdftotext`：判断 PDF 是否有文字层；
-- [MinerU](https://github.com/opendatalab/MinerU)：扫描件和复杂版面的高质量解析。
-
-这些工具不打包在仓库中。缺少时，Agent 会先说明官方来源、联网、模型、磁盘和环境变化，得到确认后再代为安装并复检。
+你只需要把上面的仓库链接交给 Agent，安装和后续准备都由 Agent 完成。
 
 ## 如果你想使用 CLI
 

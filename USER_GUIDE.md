@@ -38,7 +38,7 @@
 
 > 帮我安装这个 Skill：<https://github.com/wukongai/md-import-skill>
 
-接下来按 Agent 的提示确认即可。它会检查 MarkItDown、Poppler 和 MinerU；如果缺少某项，会先说明官方来源、联网、模型下载、磁盘空间和环境变化，再询问是否代为安装。
+安装完成后，Agent 会告诉你可以开始使用。
 
 ![从安装到 Obsidian Vault 的四步流程](docs/images/md-import-workflow.png)
 
@@ -98,8 +98,6 @@ Word：
 
 > 这个 PDF 请直接用 MinerU 做精细转换。
 
-MinerU 是 MD Import 自动路由中的外部依赖，安装和运行要求以 [MinerU 官方仓库](https://github.com/opendatalab/MinerU) 为准。首次运行可能下载模型，也可能需要较长时间。
-
 ## 5. 完成后检查
 
 - Agent 告诉你实际使用了 `markitdown` 或 `mineru`；
@@ -111,12 +109,9 @@ MinerU 是 MD Import 自动路由中的外部依赖，安装和运行要求以 [
 
 ## 6. 遇到提示怎么办
 
-- `CONFIG_REQUIRED`：告诉 Agent 默认目录，设置一次即可。
-- `DEPENDENCY_MISSING`：让 Agent 按官方来源准备缺少的依赖，然后重新检查。
-- `PDF_TEXT_PROBE_FAILED`：PDF 可能损坏、加密或无法读取文字层。
-- `CONVERSION_FAILED`：查看 Agent 给出的 MarkItDown 或 MinerU 错误摘要。
-- `MINERU_OUTPUT_NOT_FOUND`：MinerU 没有生成可用 Markdown。
-- `OUTPUT_EXISTS`：目标结果已经存在；换一个目录或先处理已有文件。
+- 如果还没有默认目录，告诉 Agent 想保存到 Vault 的哪个目录；
+- 如果转换工具还没有准备好，直接回复“请帮我继续安装并完成转换”；
+- 如果文件损坏、加密或目标文件已经存在，Agent 会告诉你原因和下一步怎么做。
 
 ## 7. 更新、卸载与数据保留
 
@@ -133,55 +128,6 @@ MinerU 是 MD Import 自动路由中的外部依赖，安装和运行要求以 [
 - 源码与版本：[MD Import GitHub 仓库](https://github.com/wukongai/md-import-skill)
 - 使用问题与建议：[GitHub Issues](https://github.com/wukongai/md-import-skill/issues)
 - 安全问题：[GitHub Security](https://github.com/wukongai/md-import-skill/security)
-
-提交问题时，请使用合成或脱敏样本，不要附带真实凭证或私人文档。
-
-## 如果你想使用命令
-
-一般不需要执行本节命令。它们只用于自动化和排错。
-
-项目级安装：
-
-```bash
-npx skills add wukongai/md-import-skill
-```
-
-只读环境检查：
-
-```bash
-python3 ./.agents/skills/md-import-skill/scripts/check_environment.py \
-  --format all \
-  --engine auto
-```
-
-保存默认目录：
-
-```bash
-python3 ./.agents/skills/md-import-skill/scripts/configure.py \
-  "04 Inbox/转换" \
-  --vault-root "/path/to/Vault" \
-  --json
-```
-
-自动转换：
-
-```bash
-python3 ./.agents/skills/md-import-skill/scripts/md_import.py "./资料/report.pdf" \
-  --vault-root "/path/to/Vault" \
-  --engine auto \
-  --json
-```
-
-显式目录可用 `--output-dir` 覆盖；显式引擎可用 `--engine markitdown|mineru` 覆盖。
-
-更新和卸载：
-
-```bash
-npx skills update md-import-skill --project
-npx skills remove md-import-skill
-```
-
-完整依赖说明见 `references/dependencies.md`，错误处理见 `references/troubleshooting.md`。
 
 ## 后续扩展：Obsidian 插件
 

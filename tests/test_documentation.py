@@ -65,15 +65,12 @@ class DocumentationTests(unittest.TestCase):
     def test_user_guide_supports_install_first_use_and_obsidian_output(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
         required_fragments = (
-            "npx skills add wukongai/md-import-skill",
-            "check_environment.py",
             "MarkItDown",
             "Obsidian",
             "Vault",
             "默认目录",
             "自动",
             "MinerU",
-            "--output-dir",
             "完成后检查",
             "更新",
             "卸载",
@@ -91,7 +88,6 @@ class DocumentationTests(unittest.TestCase):
             "安装 MD Import",
             "一句话转换",
             "直接复制给 Agent",
-            "项目级安装",
         )
         missing = [fragment for fragment in required_fragments if fragment not in guide]
         self.assertEqual(missing, [], f"missing Agent entry fragments: {missing}")
@@ -99,12 +95,11 @@ class DocumentationTests(unittest.TestCase):
         agent_entry = guide.index("## 1. 打开 Agent")
         one_click = guide.index("## 2. 安装 MD Import")
         first_conversion = guide.index("## 3. 一句话转换")
-        advanced = guide.index("## 如果你想使用命令")
-        first_shell_block = guide.index("```bash")
         self.assertLess(agent_entry, one_click)
         self.assertLess(one_click, first_conversion)
-        self.assertLess(first_conversion, advanced)
-        self.assertGreater(first_shell_block, advanced)
+        self.assertNotIn("```bash", guide)
+        self.assertNotIn("check_environment.py", guide)
+        self.assertNotIn("npx skills", guide)
 
     def test_user_facing_install_is_one_short_sentence_and_second_person(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
@@ -119,9 +114,25 @@ class DocumentationTests(unittest.TestCase):
         install_start = guide.index("## 2. 安装 MD Import")
         conversion_start = guide.index("## 3. 一句话转换")
         install_section = guide[install_start:conversion_start]
-        self.assertNotIn("不要全局安装", install_section)
-        self.assertNotIn("```bash", install_section)
-        self.assertIn("Agent 的提示", install_section)
+        self.assertEqual(install_section.count("> "), 1)
+        self.assertIn("安装完成后，Agent 会告诉你可以开始使用。", install_section)
+        for technical_detail in (
+            "MarkItDown",
+            "Poppler",
+            "MinerU",
+            "官方来源",
+            "环境检查",
+            "联网",
+            "模型",
+            "磁盘",
+            "非敏感",
+            "脱敏",
+            "依赖",
+            "确认",
+            "```bash",
+        ):
+            with self.subTest(technical_detail=technical_detail):
+                self.assertNotIn(technical_detail, install_section)
 
         self.assertNotIn("用户只提出一次目标", guide)
         self.assertNotRegex(guide, re.compile(r"普通用户|用户显式|用户明确|用户数据"))
@@ -214,9 +225,9 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("不是 Skill", skill)
         self.assertIn("尚未开放", skill)
 
-        commands = guide.index("## 如果你想使用命令")
         plugin_preview = guide.index("## 后续扩展：Obsidian 插件")
-        self.assertGreater(plugin_preview, commands)
+        support = guide.index("## 8. 获取帮助")
+        self.assertGreater(plugin_preview, support)
 
     def test_public_docs_do_not_embed_author_absolute_paths(self) -> None:
         for path in (ROOT / "README.md", ROOT / "USER_GUIDE.md", ROOT / "SKILL.md"):

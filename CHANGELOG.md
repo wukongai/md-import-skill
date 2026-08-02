@@ -7,6 +7,7 @@
 - MinerU 作为官方外部依赖接入，图片保存到 Markdown 旁边的本地 `.assets` 目录。
 - 新增 Vault 内一次性默认目录配置，后续转换不必重复说明路径。
 - 用户手册改为 Agent-first 自动转换视角；OSS、飞书、资源卡与尚未开放的 Media Manager 继续排除。
+- 用户安装说明收敛为一句话；环境、依赖与样本验证仅保留在 Agent 和开发者文档。
 - 新增自动分流、回退、本地图片、默认目录和依赖边界回归测试。
 
 该版本是核心能力等价改造的 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
