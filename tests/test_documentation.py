@@ -77,9 +77,63 @@ class DocumentationTests(unittest.TestCase):
             "卸载",
             "数据保留",
         )
-        for fragment in required_fragments:
-            with self.subTest(fragment=fragment):
-                self.assertIn(fragment, guide)
+        missing = [fragment for fragment in required_fragments if fragment not in guide]
+        self.assertEqual(missing, [], f"missing Agent-first guide fragments: {missing}")
+
+    def test_user_guide_is_agent_first_with_two_vault_entry_points(self) -> None:
+        guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
+        required_fragments = (
+            "https://github.com/YishenTu/claudian",
+            "Obsidian → 设置 → 第三方插件",
+            "用 Codex 打开 Vault",
+            "一句话安装",
+            "一句话转换",
+            "直接复制给 Agent",
+            "项目级安装",
+        )
+        missing = [fragment for fragment in required_fragments if fragment not in guide]
+        self.assertEqual(missing, [], f"missing Agent entry fragments: {missing}")
+
+        agent_entry = guide.index("## 1. 选择你的 Agent 入口")
+        one_click = guide.index("## 2. 一句话安装")
+        first_conversion = guide.index("## 3. 一句话转换")
+        advanced = guide.index("## 高级用户：命令与排错")
+        first_shell_block = guide.index("```bash")
+        self.assertLess(agent_entry, one_click)
+        self.assertLess(one_click, first_conversion)
+        self.assertLess(first_conversion, advanced)
+        self.assertGreater(first_shell_block, advanced)
+
+    def test_skill_requires_agent_preview_confirmation_and_recheck(self) -> None:
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        required_fragments = (
+            "Agent-first",
+            "只读环境检查",
+            "安装对象",
+            "官方来源",
+            "联网",
+            "写入范围",
+            "用户明确确认",
+            "重新运行环境检查",
+        )
+        missing = [fragment for fragment in required_fragments if fragment not in skill]
+        self.assertEqual(missing, [], f"missing Agent install contract: {missing}")
+        self.assertRegex(skill, re.compile(r"不得.*静默安装|不.*静默安装"))
+        self.assertRegex(skill, re.compile(r"不得.*全局|不.*Global"))
+
+    def test_dependency_guide_keeps_external_tools_outside_the_release(self) -> None:
+        guide = (ROOT / "references" / "dependencies.md").read_text(encoding="utf-8")
+        required_fragments = (
+            "Agent 代为安装",
+            "用户明确确认",
+            "Microsoft MarkItDown 官方仓库",
+            "MinerU 官方仓库",
+            "独立调用",
+            "不会自动切换",
+        )
+        missing = [fragment for fragment in required_fragments if fragment not in guide]
+        self.assertEqual(missing, [], f"missing dependency boundary fragments: {missing}")
+        self.assertRegex(guide, re.compile(r"不打包|不再分发"))
 
     def test_public_docs_use_the_real_remote_and_support_channels(self) -> None:
         corpus = "\n".join(
@@ -123,8 +177,8 @@ class DocumentationTests(unittest.TestCase):
         self.assertRegex(corpus, re.compile(r"可选|optional", re.IGNORECASE))
         self.assertIn("不会自动", corpus)
         self.assertIn("OCR_NOT_DELIVERED", corpus)
-        self.assertIn('mineru[all]', corpus)
         self.assertIn("github.com/opendatalab/MinerU", corpus)
+        self.assertIn("独立调用", corpus)
 
     def test_media_manager_is_a_separate_explicit_next_step(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")

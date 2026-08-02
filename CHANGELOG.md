@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0rc2 - 2026-08-03
+
+- 普通用户手册改为 Agent-first：先选择 Obsidian Claudian 或 Codex Vault，再复制一句话完成安装和转换。
+- MarkItDown 与 Poppler 改为“只读检查 → 说明官方来源、联网和写入影响 → 用户确认 → Agent 代装 → 复检”的引导流程。
+- 所有终端命令移到普通用户手册末尾的高级附录，不再作为主操作路径。
+- MinerU 继续保持外部可选工具，只引导 Agent 按官方方案独立安装和调用，不打包、不自动接入 OCR。
+- 保持原 PDF/DOCX 转换、退出码、安全停止、冲突保护与私有流程不变。
+
+该版本是 Agent-first 公开 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
+
 ## 0.1.0rc1 - 2026-08-01
 
 - 增加公开仓库与标准安装入口 `npx skills add wukongai/md-import-skill`。

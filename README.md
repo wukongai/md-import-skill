@@ -2,7 +2,19 @@
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-MD Import Skill 把本地文本型 PDF 或 DOCX 转成 Markdown，并安全写入用户明确指定的目录。当前版本为 `0.1.0rc1`：可以作为候选版安装试用，但还不是 Stable，也没有 tag 或 GitHub Release。
+MD Import Skill 把本地文本型 PDF 或 DOCX 转成 Markdown，并安全写入用户明确指定的目录。当前版本为 `0.1.0rc2`：可以公开安装试用，但还不是 Stable，也没有 tag 或 GitHub Release。
+
+## 普通用户：直接交给 Agent
+
+你不需要记命令。可以在 Obsidian 内使用 [Claudian](https://github.com/YishenTu/claudian)，或直接用 Codex / Claude Code 打开 Obsidian Vault，然后对 Agent 说：
+
+> 请在当前 Vault 项目中以项目级方式安装公开版 MD Import：<https://github.com/wukongai/md-import-skill>。不要全局安装。安装后先做只读环境检查；缺少 MarkItDown 或 Poppler 时，先说明官方来源、联网和写入影响，得到我确认后再代为安装。完成后重新检查并用非敏感样本验证。
+
+第一次转换：
+
+> 请用 MD Import 把这个本地 PDF 或 DOCX 转成 Markdown，保存到我指定的 Vault 目录。先检查依赖，不要覆盖已有文件；完成后检查结果并告诉我生成位置。
+
+完整的傻瓜式安装、转换、MinerU 和 Media Manager 边界见 [普通用户手册](USER_GUIDE.md)。
 
 ## 当前交付
 
@@ -13,65 +25,37 @@ MD Import Skill 把本地文本型 PDF 或 DOCX 转成 Markdown，并安全写�
 | Generic frontmatter | built-in | `source` 只记录 basename |
 | Conflict protection | built-in | 目标存在即安全失败 |
 | Scanned PDF OCR | contract-only | 返回 `OCR_NOT_DELIVERED` |
-| MinerU / External OCR | contract-only | 可选外部路径，未接入自动 OCR |
+| MinerU / External OCR | contract-only | Agent 可按官方方案引导安装并独立调用，未接入自动 OCR |
 | PPT / Excel / EPub / web / YouTube | planned | not delivered |
 | Upload and note integrations | planned | not delivered |
 
-## 安装
+## 依赖边界
 
-普通用户在自己的项目目录运行：
+- Python 3.10 或更高版本；
+- [Microsoft MarkItDown](https://github.com/microsoft/markitdown)；
+- PDF 输入额外需要 Poppler 的 `pdftotext`。
+
+MarkItDown 与 Poppler 不打包在本仓库中。Agent 可以在说明影响并获得用户确认后按官方方式安装。MinerU 是扫描件的可选外部工具，不是核心依赖。
+
+## 高级用户 CLI
+
+普通用户不需要执行这里的命令。
 
 ```bash
 npx skills add wukongai/md-import-skill
-```
-
-安装器会让你选择 Agent 和安装范围。首次试用建议选择项目级安装，完成后重新启动或刷新 Agent 会话。完整手册见 [USER_GUIDE.md](USER_GUIDE.md)。
-
-## 运行要求
-
-- Python 3.10 或更高版本；
-- [Microsoft MarkItDown](https://github.com/microsoft/markitdown) CLI；
-- PDF 输入额外需要 Poppler 的 `pdftotext`。
-
-本项目不打包或再分发 MarkItDown 与 Poppler。依赖说明见 `references/dependencies.md`。
-
-首次使用先按 `USER_GUIDE.md` 执行无副作用环境检查。普通用户从依赖准备到输出 Obsidian Vault 的完整步骤也以该手册为准。
-
-## 使用
-
-在仓库根目录运行：
-
-```bash
+python3 scripts/check_environment.py --format all
 python3 scripts/md_import.py ./report.docx --output-dir ./converted --json
 ```
 
-文本 PDF：
-
-```bash
-python3 scripts/md_import.py ./paper.pdf --output-dir ./converted --json
-```
-
-默认输出名为 `YYYY-MM-DD-<source-stem>.md`。如果目标已经存在，命令返回 `OUTPUT_EXISTS`，不会覆盖。
-
-## 退出码
-
-| 退出码 | 含义 |
-|---:|---|
-| 0 | 成功 |
-| 2 | 输入、路径或格式无效 |
-| 3 | 依赖缺失或 PDF 探测失败 |
-| 4 | 低文本 PDF；OCR not delivered |
-| 5 | 转换失败或空输出 |
-| 6 | 输出冲突 |
+默认输出名为 `YYYY-MM-DD-<source-stem>.md`。如果目标已经存在，返回 `OUTPUT_EXISTS`，不会覆盖。
 
 ## 安全边界
 
-- 只读取用户指定的本地源文件；
-- 只写入用户显式给出的输出目录；
-- 不发起网络请求，不读取 token、cookie 或环境凭证；
-- 不删除或修改源文件；
-- 不调用 OSS、飞书、Obsidian、Media Manager 或私有后处理链；
-- Skill 运行时不会创建 public remote，也不会执行 push、tag 或 Release；这些仓库操作始终需要项目维护者单独确认。
+- 转换只读取用户指定的本地源文件，只写入显式输出目录；
+- 转换运行时不联网、不读取凭证、不修改或删除源文件；
+- 外部依赖安装必须先说明影响并获得用户确认；
+- 不调用 OSS、飞书、Media Manager 或私有后处理链；
+- 未经单独确认，不创建 public remote，不执行 push、tag 或 Release。
 
 ## 验证
 
@@ -80,9 +64,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -
 python3 scripts/verify_release.py --json
 ```
 
-详细流程、失败恢复与依赖见 `references/`。本项目使用 [Apache-2.0](LICENSE) 许可证。
-
-如果转换完成后还需要上传媒体并生成 Obsidian 资源卡，请单独了解 [Obsidian Media Manager](https://github.com/wukongai/obsidian-media-manager)。它不是本 Skill 的运行依赖，MD Import 不会自动上传或调用它。
+本项目使用 [Apache-2.0](LICENSE) 许可证。
 
 ## 支持
 

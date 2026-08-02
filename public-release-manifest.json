@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "md-import-skill",
-  "version": "0.1.0rc1",
+  "version": "0.1.0rc2",
   "maturity": "release-candidate",
   "public_core": [
     "local-text-pdf",
@@ -94,12 +94,12 @@
   "runtime_dependencies": [
     {
       "name": "MarkItDown",
-      "delivery": "user-installed-external-program",
+      "delivery": "agent-assisted-external-program-after-user-confirmation",
       "license": "MIT"
     },
     {
       "name": "Poppler pdftotext",
-      "delivery": "user-installed-external-program",
+      "delivery": "agent-assisted-external-program-after-user-confirmation",
       "license": "GPL-2.0-or-later"
     }
   ]

@@ -3,7 +3,7 @@ name: md-import-skill
 kind: atomic
 owner: public-release-owner
 status: release-candidate
-version: 0.1.0rc1
+version: 0.1.0rc2
 maturity: release-candidate
 
 triggers:
@@ -43,7 +43,7 @@ stops:
     condition: public remote, push, tag, or Release lacks separate confirmation
 
 forbidden:
-  - network-access
+  - conversion-runtime-network-access
   - credential-access
   - source-deletion
   - source-modification
@@ -74,6 +74,11 @@ capabilities:
     - upload-integrations
 
 workflow:
+  - use an Agent-first natural-language entry for ordinary users
+  - run a read-only environment check before conversion
+  - preview external dependency source, network, and write scope
+  - obtain explicit user confirmation before an Agent installs dependencies
+  - rerun the environment check after dependency installation
   - validate local input and supported extension
   - probe first five PDF pages when source is PDF
   - stop when PDF text count is below 200
@@ -96,7 +101,7 @@ side_effects:
     - create one Markdown output
     - create and clean candidate-owned temporary files
   forbidden:
-    - network access
+    - conversion runtime network access
     - credential access
     - source deletion
     - source modification
@@ -104,6 +109,18 @@ side_effects:
     - push
     - tag
     - Release
+
+installation_guidance:
+  environment_check: read-only
+  external_install:
+    confirmation: explicit-user-confirmation-required
+    source_policy: official-source-only
+    network_after_confirmation: allowed
+    bundle_external_programs: forbidden
+  mineru:
+    status: external-contract-only
+    automatic_routing: false
+    invocation: separate
 
 tests:
   regression_cases:
