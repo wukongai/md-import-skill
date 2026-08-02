@@ -59,5 +59,4 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/md-import-install-audit/.agents/skills/md-import-skill"
           python -m unittest tests.test_cli.CliTests.test_real_docx_conversion -v
-          python -m unittest tests.test_cli.CliTests.test_real_text_pdf_and_low_text_boundary -v
-
+          python -m unittest tests.test_cli.CliTests.test_real_text_pdf -v
