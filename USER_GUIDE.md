@@ -1,124 +1,107 @@
-# MD Import 普通用户手册
+# MD Import 使用手册
 
-这份手册面向不想学习终端命令的普通用户。你只需要在 Obsidian 或 Codex 中打开一个 Agent，然后把下面的提示词直接复制给 Agent。
+你不需要记命令。打开一个能操作 Obsidian Vault 的 Agent，把安装链接和文件交给它即可。
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-当前版本是 `0.1.0rc2` 候选版，不是 Stable。它可以把本地文本型 PDF 或 DOCX 转成 Markdown；不上传文件，也不会修改 `.obsidian/` 配置。
+当前版本是 `0.1.0rc3` 候选版。它可以把本地文本型 PDF 或 DOCX 转成 Markdown；不会上传文件，也不会修改 `.obsidian/` 配置。
 
-## 一分钟理解
+## 你可以用它做什么
 
-你负责两件事：
+你只要告诉 Agent 两件事：
 
-1. 告诉 Agent 要处理哪个文件；
-2. 告诉 Agent 保存到 Vault 的哪个目录。
+1. 要处理哪个 PDF 或 Word 文件；
+2. Markdown 要保存到 Vault 的哪个目录。
 
-Agent 负责安装 Skill、检查依赖、在获得确认后准备依赖、执行转换并检查结果。安装外部依赖可能联网或写入本机环境，Agent 必须先向你说明影响，不能静默安装。
+其余步骤交给 Agent。
 
-当前支持文本型 PDF 和 DOCX。扫描版 PDF 的 OCR、MinerU、媒体上传和资源卡都是独立后续能力。
+当前支持文本型 PDF 和 DOCX。扫描版 PDF 可以继续交给 MinerU；文件上传和 Obsidian 资源卡可以继续交给 Media Manager。
 
-## 1. 选择你的 Agent 入口
+## 1. 打开 Agent
 
-### 方式 A：在 Obsidian 内使用 Claudian
+任选一种方式。
 
-Claudian 可以把 Claude Code、Codex 等 Agent 放进 Obsidian 侧边栏，并让当前 Vault 成为 Agent 的工作目录。
+### 在 Obsidian 里使用
 
 1. 打开 `Obsidian → 设置 → 第三方插件 → 浏览`；
-2. 搜索 `Claudian`，安装并启用；
-3. 按 Claudian 自己的说明连接 Claude Code 或 Codex；
+2. 搜索并启用 `Claudian`；
+3. 按照 Claudian 的提示连接 Codex 或 Claude Code；
 4. 打开 Claudian 对话窗口。
 
-Claudian 的要求、安装和隐私说明以 [Claudian 官方仓库](https://github.com/YishenTu/claudian) 为准。MD Import 不打包或维护 Claudian。
+具体安装要求以 [Claudian 官方仓库](https://github.com/YishenTu/claudian) 为准。
 
-### 方式 B：用 Codex 打开 Vault
+### 用 Codex 打开 Vault
 
-如果你已经使用 Codex，直接把 Obsidian Vault 根目录作为 Codex 项目打开。这样 Agent 可以在你明确指定的 Vault 子目录中生成 Markdown。
+如果你已经在使用 Codex，直接用 Codex 打开 Obsidian Vault 根目录。
 
-无论选择哪一种方式，都不要让 Agent 猜测 Vault 或输出目录。
+## 2. 安装 MD Import
 
-## 2. 一句话安装
+把这一句话直接复制给 Agent：
 
-把下面整段直接复制给 Agent：
+> 帮我安装这个 Skill：<https://github.com/wukongai/md-import-skill>
 
-> 请在当前 Obsidian Vault 项目中，以项目级方式安装公开版 MD Import Skill：<https://github.com/wukongai/md-import-skill>。不要全局安装。安装后先运行只读环境检查。如果缺少 MarkItDown 或 PDF 所需的 Poppler，请先告诉我安装对象、官方来源、是否需要联网、会写入哪里；得到我的明确确认后再代我安装。安装完成后重新检查，并用一个非敏感样本验证。不要安装 MinerU，除非我之后明确要求。
-
-这就是“一键安装”：用户只提出一次目标，Agent 负责后续检查和操作。它不是静默安装。Agent 遇到联网下载、系统包管理器、管理员权限或环境修改时，仍需向你确认。
-
-安装成功时，Agent 应明确告诉你：
-
-- Skill 安装在项目级还是全局；应为项目级；
-- MarkItDown 是否可用；
-- 处理 PDF 时 `pdftotext` 是否可用；
-- 是否完成非敏感样本验证；
-- 哪些操作没有执行。
+接下来按 Agent 的提示确认即可。安装完成后，它会告诉你是否可以开始转换。
 
 ![从安装到 Obsidian Vault 的四步流程](docs/images/md-import-workflow.png)
 
 ## 3. 一句话转换
 
+把文件拖给 Agent、用 `@` 引用文件，或者告诉它文件的位置。
+
 ### Word 转 Markdown
 
-把文件拖给 Agent、用 `@` 引用文件，或告诉 Agent 文件在 Vault 中的位置，然后发送：
-
-> 请用 MD Import 把这个 DOCX 转成 Markdown，保存到当前 Vault 的 `00 Inbox`。先检查依赖，不要覆盖已有文件；完成后检查 Markdown 是否非空、正文是否可读、`source` 是否只有原文件名，并告诉我生成位置。
+> 帮我用 MD Import 把这个 Word 文件转成 Markdown，保存到当前 Vault 的 `00 Inbox`。
 
 ### PDF 转 Markdown
 
-> 请用 MD Import 把这个本地 PDF 转成 Markdown，保存到当前 Vault 的 `00 Inbox`。先检查它是否有文本层；不要覆盖已有文件。完成后检查结果并告诉我生成位置。
+> 帮我用 MD Import 把这个 PDF 转成 Markdown，保存到当前 Vault 的 `00 Inbox`。
 
-如果你没有明确文件或输出目录，Agent 应先询问，不得自行猜测。
+如果你想保存到其他目录，把 `00 Inbox` 换成你的目录即可。
 
-### 成功标准
+### 完成后检查
 
-- Agent 明确报告转换成功；
-- 指定目录出现新的 `.md` 文件；
-- Markdown 正文非空且可读；
-- `source` 只包含原文件名，不包含本机绝对路径；
-- 原 PDF/DOCX 未被修改；
-- 同名结果已存在时不会被覆盖。
+- Agent 告诉你转换已经完成；
+- 指定目录里出现新的 `.md` 文件；
+- 打开后能看到完整正文；
+- 原 PDF 或 Word 文件仍然保留；
+- 已有同名结果不会被覆盖。
 
-## 4. 扫描版 PDF 与 MinerU
+## 4. 扫描版 PDF
 
-当 PDF 前五页几乎没有文本层时，MD Import 返回 `OCR_NOT_DELIVERED` 并停止。这是安全边界，不是程序损坏。
+如果 Agent 告诉你这个 PDF 没有文字层或返回 `OCR_NOT_DELIVERED`，继续发送：
 
-MinerU 是可选的外部 OCR 工具，不是 MD Import 的核心依赖，也没有打包在本 Skill 中。安装 MinerU 不会让 MD Import 自动切换 OCR。
+> 这个 PDF 需要 OCR，请帮我按照 MinerU 官方方案处理。
 
-需要继续处理扫描件时，可以直接复制给 Agent：
+MinerU 需要单独安装，也可能下载模型。Agent 会先告诉你所需的空间、联网和环境变化，再请你确认。
 
-> 这个 PDF 返回了 `OCR_NOT_DELIVERED`。请先查看 MinerU 官方安装要求，告诉我系统兼容性、Python 版本、联网、模型下载、磁盘、内存和预计影响。不要修改 MD Import。得到我的明确确认后，再按照 MinerU 官方方案建立独立环境并安装；安装后单独调用 MinerU 处理这个文件，并让我检查结果。
-
-Agent 应以 [MinerU 官方仓库](https://github.com/opendatalab/MinerU) 的当前说明为准。MinerU 的程序、模型、许可证和更新由其官方项目负责。
+MinerU 的安装方式以 [MinerU 官方仓库](https://github.com/opendatalab/MinerU) 为准。它不会自动改变 MD Import，也不会让 MD Import 自动切换 OCR。
 
 ![MD Import、MinerU 与 Media Manager 的能力边界](docs/images/md-import-boundaries.png)
 
-## 5. 可选下一步：上传与资源卡
+## 5. 上传文件并生成资源卡
 
-MD Import 的职责到“本地 Markdown 已生成”结束。如果你还需要上传 PDF、图片、音频或视频，并在 Obsidian 中生成资源卡，可以让 Agent 单独安装和调用 [Obsidian Media Manager](https://github.com/wukongai/obsidian-media-manager)。
+Markdown 转换完成后，如果你还想上传 PDF、图片、音频或视频，并在 Obsidian 里生成资源卡，继续发送：
 
-可以对 Agent 说：
+> 帮我安装并使用这个 Skill 处理文件上传和 Obsidian 资源卡：<https://github.com/wukongai/obsidian-media-manager>
 
-> Markdown 转换已经完成。请先介绍 Obsidian Media Manager 的公开安装方式和数据边界；未经我确认不要上传。确认后再处理素材上传和资源卡。
+这一步由 Obsidian Media Manager 完成，只有你明确提出时才会执行。MD Import 本身不会自动上传，也不会读取 OSS 凭证或创建资源卡。
 
-MD Import 不会自动上传、读取 OSS 凭证或创建资源卡。
+## 6. 遇到提示怎么办
 
-## 6. 常见问题
-
-- `DEPENDENCY_MISSING`：让 Agent 说明缺少什么、官方来源和安装影响，确认后代为安装并复检。
-- `OCR_NOT_DELIVERED`：当前 PDF 需要 OCR；按上一节单独评估 MinerU。
-- `OUTPUT_EXISTS`：已有结果被保留；让 Agent 换目录或由你决定如何处理冲突。
-- `CONVERSION_FAILED` / `EMPTY_OUTPUT`：让 Agent 检查源文件与 MarkItDown；失败不会留下最终 Markdown。
+- `DEPENDENCY_MISSING`：让 Agent 帮你准备缺少的依赖，然后重新检查。
+- `OCR_NOT_DELIVERED`：按第 4 节继续使用 MinerU。
+- `OUTPUT_EXISTS`：目标文件已经存在；告诉 Agent 换一个目录或文件名。
+- `CONVERSION_FAILED` / `EMPTY_OUTPUT`：让 Agent 检查源文件后重试。
 
 ## 7. 更新、卸载与数据保留
 
-更新时告诉 Agent：
+更新：
 
-> 请检查 MD Import 的公开变更记录。如果适合当前项目，只更新项目级安装；更新后重新做环境检查和非敏感样本验证，不要改成全局安装。
+> 帮我把当前项目里的 MD Import 更新到适合使用的最新版本，并在更新后检查一次。
 
-卸载时告诉 Agent：
+卸载：
 
-> 请卸载当前项目中的 MD Import Skill。先告诉我将移除哪个目录；不要删除源 PDF/DOCX、已生成 Markdown、Obsidian Vault 或其他用户数据。
-
-卸载不会删除源文件、已生成 Markdown 或 Vault 内容。MD Import 不建立云端账号。
+> 帮我卸载当前项目里的 MD Import。保留我的源文件、已经生成的 Markdown 和 Obsidian Vault。
 
 ## 8. 获取帮助
 
@@ -126,11 +109,11 @@ MD Import 不会自动上传、读取 OSS 凭证或创建资源卡。
 - 使用问题与建议：[GitHub Issues](https://github.com/wukongai/md-import-skill/issues)
 - 安全问题：[GitHub Security](https://github.com/wukongai/md-import-skill/security)
 
-提交问题时只使用合成或脱敏样本，不要上传真实凭证、客户文档或私人 Vault 内容。
+提交问题时，请使用合成或脱敏样本，不要附带真实凭证、私人文档或 Vault 内容。
 
-## 高级用户：命令与排错
+## 如果你想使用命令
 
-普通用户不需要执行本节命令。本节用于审计、自动化或 Agent 排障。
+一般不需要执行本节命令。它们只用于自动化和排错。
 
 项目级安装：
 
@@ -180,4 +163,4 @@ npx skills update md-import-skill --project
 npx skills remove md-import-skill
 ```
 
-完整依赖细节见 `references/dependencies.md`，错误恢复见 `references/troubleshooting.md`。
+完整依赖说明见 `references/dependencies.md`，错误处理见 `references/troubleshooting.md`。

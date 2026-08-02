@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0rc3 - 2026-08-03
+
+- 安装提示缩短为“帮我安装这个 Skill + GitHub 链接”，不再要求你复制依赖、权限和验证规则。
+- 使用手册全部改成“你下一步做什么”的第二人称口吻，删除“用户只提出一次目标”等产品说明视角。
+- Word、PDF、MinerU、Media Manager、更新和卸载提示词同步缩短；安全检查继续由 Agent 按 `SKILL.md` 执行。
+- 保持转换实现、依赖确认、安全边界、退出码、私有流程与公开仓停止点不变。
+
+该版本是面向使用体验修正的公开 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
+
 ## 0.1.0rc2 - 2026-08-03
 
 - 普通用户手册改为 Agent-first：先选择 Obsidian Claudian 或 Codex Vault，再复制一句话完成安装和转换。

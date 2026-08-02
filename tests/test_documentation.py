@@ -68,11 +68,10 @@ class DocumentationTests(unittest.TestCase):
             "npx skills add wukongai/md-import-skill",
             "check_environment.py",
             "MarkItDown",
-            "pdftotext",
             "Obsidian",
             "Vault",
             "--output-dir",
-            "成功标准",
+            "完成后检查",
             "更新",
             "卸载",
             "数据保留",
@@ -86,7 +85,7 @@ class DocumentationTests(unittest.TestCase):
             "https://github.com/YishenTu/claudian",
             "Obsidian → 设置 → 第三方插件",
             "用 Codex 打开 Vault",
-            "一句话安装",
+            "安装 MD Import",
             "一句话转换",
             "直接复制给 Agent",
             "项目级安装",
@@ -94,15 +93,35 @@ class DocumentationTests(unittest.TestCase):
         missing = [fragment for fragment in required_fragments if fragment not in guide]
         self.assertEqual(missing, [], f"missing Agent entry fragments: {missing}")
 
-        agent_entry = guide.index("## 1. 选择你的 Agent 入口")
-        one_click = guide.index("## 2. 一句话安装")
+        agent_entry = guide.index("## 1. 打开 Agent")
+        one_click = guide.index("## 2. 安装 MD Import")
         first_conversion = guide.index("## 3. 一句话转换")
-        advanced = guide.index("## 高级用户：命令与排错")
+        advanced = guide.index("## 如果你想使用命令")
         first_shell_block = guide.index("```bash")
         self.assertLess(agent_entry, one_click)
         self.assertLess(one_click, first_conversion)
         self.assertLess(first_conversion, advanced)
         self.assertGreater(first_shell_block, advanced)
+
+    def test_user_facing_install_is_one_short_sentence_and_second_person(self) -> None:
+        guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        install_prompt = (
+            "> 帮我安装这个 Skill："
+            "<https://github.com/wukongai/md-import-skill>"
+        )
+        self.assertIn(install_prompt, guide)
+        self.assertIn(install_prompt, readme)
+
+        install_start = guide.index("## 2. 安装 MD Import")
+        conversion_start = guide.index("## 3. 一句话转换")
+        install_section = guide[install_start:conversion_start]
+        self.assertNotIn("MarkItDown", install_section)
+        self.assertNotIn("Poppler", install_section)
+        self.assertNotIn("不要全局安装", install_section)
+
+        self.assertNotIn("用户只提出一次目标", guide)
+        self.assertNotRegex(guide, re.compile(r"普通用户|用户显式|用户明确|用户数据"))
 
     def test_skill_requires_agent_preview_confirmation_and_recheck(self) -> None:
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
@@ -186,7 +205,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("https://github.com/wukongai/obsidian-media-manager", guide)
         self.assertRegex(guide, re.compile(r"独立|单独"))
         self.assertRegex(guide, re.compile(r"不会自动上传|不自动上传"))
-        self.assertRegex(guide, re.compile(r"明确.*调用|显式.*调用"))
+        self.assertIn("只有你明确提出时才会执行", guide)
 
     def test_public_docs_do_not_embed_author_absolute_paths(self) -> None:
         for path in (ROOT / "README.md", ROOT / "USER_GUIDE.md", ROOT / "SKILL.md"):

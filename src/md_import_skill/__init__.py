@@ -1,6 +1,6 @@
 """Public core for the md-import-skill development candidate."""
 
-__version__ = "0.1.0rc2"
+__version__ = "0.1.0rc3"
 
 from .conversion import ConversionResult, convert_document
 from .routing import ImportFailure, SourceKind
