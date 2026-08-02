@@ -199,13 +199,22 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("github.com/opendatalab/MinerU", corpus)
         self.assertIn("独立调用", corpus)
 
-    def test_media_manager_is_a_separate_explicit_next_step(self) -> None:
+    def test_unreleased_media_manager_is_only_a_final_plugin_preview(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Obsidian Media Manager", guide)
-        self.assertIn("https://github.com/wukongai/obsidian-media-manager", guide)
-        self.assertRegex(guide, re.compile(r"独立|单独"))
-        self.assertRegex(guide, re.compile(r"不会自动上传|不自动上传"))
-        self.assertIn("只有你明确提出时才会执行", guide)
+        self.assertIn("Obsidian 插件", guide)
+        self.assertIn("尚未开放", guide)
+        self.assertNotIn("https://github.com/wukongai/obsidian-media-manager", guide)
+        self.assertNotIn("帮我安装并使用这个 Skill", guide)
+        self.assertNotIn("obsidian-media-manager", readme)
+        self.assertIn("不是 Skill", skill)
+        self.assertIn("尚未开放", skill)
+
+        commands = guide.index("## 如果你想使用命令")
+        plugin_preview = guide.index("## 后续扩展：Obsidian 插件")
+        self.assertGreater(plugin_preview, commands)
 
     def test_public_docs_do_not_embed_author_absolute_paths(self) -> None:
         for path in (ROOT / "README.md", ROOT / "USER_GUIDE.md", ROOT / "SKILL.md"):

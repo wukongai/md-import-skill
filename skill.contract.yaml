@@ -3,7 +3,7 @@ name: md-import-skill
 kind: atomic
 owner: public-release-owner
 status: release-candidate
-version: 0.1.0rc3
+version: 0.1.0rc4
 maturity: release-candidate
 
 triggers:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0rc4 - 2026-08-03
+
+- 修正 Media Manager 的产品类型：它是尚未开放的独立 Obsidian 插件，不是公开 Skill。
+- 从 MD Import 安装与转换主流程中移除上传、资源卡和 Media Manager 安装提示。
+- 仅在使用手册末尾保留未来插件预告，不提供安装链接。
+- 新增回归测试，阻止再次把未开放插件描述成可安装 Skill。
+
+该版本只修正文档与 Agent 边界，不改变当前转换实现；不是 Stable，不创建 tag 或 GitHub Release。
+
 ## 0.1.0rc3 - 2026-08-03
 
 - 安装提示缩短为“帮我安装这个 Skill + GitHub 链接”，不再要求你复制依赖、权限和验证规则。

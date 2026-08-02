@@ -16,7 +16,7 @@
 10. 最终文件不存在时原子落盘；存在时返回 `OUTPUT_EXISTS`。
 11. 检查源文件未修改，返回结果。
 
-成功后的本地 Markdown 可以保存到用户显式指定的 Obsidian Vault 目录。上传和资源卡属于独立 Media Manager 工作流，不由 MD Import 自动触发。
+成功后的本地 Markdown 可以保存到用户显式指定的 Obsidian Vault 目录。上传和资源卡不属于 MD Import；相关 Obsidian 插件尚未开放，不得把它写成可安装 Skill 或当前工作流。
 
 低文本 PDF 需要 OCR 时，只能引导用户评估并在确认后让 Agent 按 MinerU 官方方案独立安装和独立调用。安装 MinerU 不会自动切换 MD Import 的 OCR。
 

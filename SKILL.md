@@ -72,4 +72,6 @@ python3 scripts/verify_release.py --json
 
 结构通过不等于真实效果已经验证；必须再使用与目标任务一致的本地样本试运行。
 
-普通用户入口见 `USER_GUIDE.md`；依赖见 `references/dependencies.md`；完整转换流程见 `references/workflow.md`。Media Manager 是转换后的独立下一步，只有用户明确调用后才能执行。
+普通用户入口见 `USER_GUIDE.md`；依赖见 `references/dependencies.md`；完整转换流程见 `references/workflow.md`。
+
+Obsidian Media Manager 是尚未开放的独立 Obsidian 插件，不是 Skill，也不是本 Skill 的安装项或转换步骤。不得提供安装链接或引导当前用户安装；只可在使用手册末尾将其标为未来扩展。

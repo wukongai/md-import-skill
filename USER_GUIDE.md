@@ -4,7 +4,7 @@
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-当前版本是 `0.1.0rc3` 候选版。它可以把本地文本型 PDF 或 DOCX 转成 Markdown；不会上传文件，也不会修改 `.obsidian/` 配置。
+当前版本是 `0.1.0rc4` 候选版。它可以把本地文本型 PDF 或 DOCX 转成 Markdown；不会上传文件，也不会修改 `.obsidian/` 配置。
 
 ## 你可以用它做什么
 
@@ -15,7 +15,7 @@
 
 其余步骤交给 Agent。
 
-当前支持文本型 PDF 和 DOCX。扫描版 PDF 可以继续交给 MinerU；文件上传和 Obsidian 资源卡可以继续交给 Media Manager。
+当前支持文本型 PDF 和 DOCX。扫描版 PDF 可以继续交给 MinerU。
 
 ## 1. 打开 Agent
 
@@ -76,24 +76,14 @@ MinerU 需要单独安装，也可能下载模型。Agent 会先告诉你所需�
 
 MinerU 的安装方式以 [MinerU 官方仓库](https://github.com/opendatalab/MinerU) 为准。它不会自动改变 MD Import，也不会让 MD Import 自动切换 OCR。
 
-![MD Import、MinerU 与 Media Manager 的能力边界](docs/images/md-import-boundaries.png)
-
-## 5. 上传文件并生成资源卡
-
-Markdown 转换完成后，如果你还想上传 PDF、图片、音频或视频，并在 Obsidian 里生成资源卡，继续发送：
-
-> 帮我安装并使用这个 Skill 处理文件上传和 Obsidian 资源卡：<https://github.com/wukongai/obsidian-media-manager>
-
-这一步由 Obsidian Media Manager 完成，只有你明确提出时才会执行。MD Import 本身不会自动上传，也不会读取 OSS 凭证或创建资源卡。
-
-## 6. 遇到提示怎么办
+## 5. 遇到提示怎么办
 
 - `DEPENDENCY_MISSING`：让 Agent 帮你准备缺少的依赖，然后重新检查。
 - `OCR_NOT_DELIVERED`：按第 4 节继续使用 MinerU。
 - `OUTPUT_EXISTS`：目标文件已经存在；告诉 Agent 换一个目录或文件名。
 - `CONVERSION_FAILED` / `EMPTY_OUTPUT`：让 Agent 检查源文件后重试。
 
-## 7. 更新、卸载与数据保留
+## 6. 更新、卸载与数据保留
 
 更新：
 
@@ -103,7 +93,7 @@ Markdown 转换完成后，如果你还想上传 PDF、图片、音频或视频�
 
 > 帮我卸载当前项目里的 MD Import。保留我的源文件、已经生成的 Markdown 和 Obsidian Vault。
 
-## 8. 获取帮助
+## 7. 获取帮助
 
 - 源码与版本：[MD Import GitHub 仓库](https://github.com/wukongai/md-import-skill)
 - 使用问题与建议：[GitHub Issues](https://github.com/wukongai/md-import-skill/issues)
@@ -164,3 +154,11 @@ npx skills remove md-import-skill
 ```
 
 完整依赖说明见 `references/dependencies.md`，错误处理见 `references/troubleshooting.md`。
+
+## 后续扩展：Obsidian 插件
+
+如果以后还需要上传文件并在 Obsidian 中生成资源卡，可以关注 Obsidian Media Manager。
+
+它是独立的 Obsidian 插件，不是 MD Import Skill，目前尚未开放。这里不提供安装链接，也不属于本手册的操作流程。
+
+![MD Import、MinerU 与后续 Obsidian 插件的能力边界](docs/images/md-import-boundaries.png)

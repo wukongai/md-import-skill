@@ -14,7 +14,7 @@ IGNORED_SUFFIXES = {".pyc", ".pyo"}
 class ReleaseTests(unittest.TestCase):
     def test_version_metadata_is_consistent(self) -> None:
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-        self.assertEqual(version, "0.1.0rc3")
+        self.assertEqual(version, "0.1.0rc4")
         self.assertIn(f'version = "{version}"', (ROOT / "pyproject.toml").read_text())
         self.assertIn(version, (ROOT / "CHANGELOG.md").read_text())
         self.assertIn(version, (ROOT / "src/md_import_skill/__init__.py").read_text())
@@ -25,7 +25,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("MarkItDown", notice)
         self.assertIn("Poppler", notice)
         manifest = json.loads((ROOT / "public-release-manifest.json").read_text())
-        self.assertEqual(manifest["version"], "0.1.0rc3")
+        self.assertEqual(manifest["version"], "0.1.0rc4")
         self.assertEqual(manifest["maturity"], "release-candidate")
         self.assertEqual(manifest["license_approval"], "approved-for-public-release")
         self.assertEqual(manifest["remote_status"], "approved-public")

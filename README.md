@@ -2,7 +2,7 @@
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-MD Import Skill 可以把本地文本型 PDF 或 DOCX 转成 Markdown，并保存到你指定的目录。当前版本是 `0.1.0rc3` 候选版。
+MD Import Skill 可以把本地文本型 PDF 或 DOCX 转成 Markdown，并保存到你指定的目录。当前版本是 `0.1.0rc4` 候选版。
 
 ## 直接交给 Agent
 
@@ -54,7 +54,7 @@ python3 scripts/md_import.py ./report.docx --output-dir ./converted --json
 - 只读取你指定的本地源文件，只写入你指定的输出目录；
 - 转换时不联网、不读取凭证、不修改或删除源文件；
 - 外部依赖安装前必须先向你说明影响并获得确认；
-- 不调用 OSS、飞书、Media Manager 或私有后处理链；
+- 不调用 OSS、飞书、尚未开放的 Obsidian 上传插件或私有后处理链；
 - 未经单独确认，不创建 public remote，不执行 push、tag 或 Release。
 
 ## 验证
