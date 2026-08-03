@@ -14,7 +14,7 @@
 - 完成 Skill Engineering 1.1、Alibaba Skill Up 与 Microsoft Waza 三方评测；按 Waza 行为反馈收紧 Windows 承诺，并公开保留 Waza 500-token 静态限制。
 - 修复首次 Windows CI 暴露的测试文件名与 UTF-8 读取兼容问题，不改变转换实现。
 
-该版本是核心能力等价改造的 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
+该版本是 **v0.1.0 · 公开预览版**，尚未升级为稳定版；不创建 tag 或 GitHub Release。
 
 ## 0.1.0rc4 - 2026-08-03
 
