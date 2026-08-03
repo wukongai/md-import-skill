@@ -2,7 +2,7 @@
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-把 PDF 或 Word 文件交给 Agent，MD Import 会自动转成 Markdown 并保存到 Obsidian Vault。当前版本是 `0.1.0rc5` 候选版。
+把 PDF 或 Word 文件交给 Agent，MD Import 会自动转成 Markdown 并保存到 Obsidian Vault。当前为公开预览版。
 
 ## 发布状态
 
@@ -10,9 +10,9 @@
 |---|---|---|
 | macOS | Word、普通 PDF、真实扫描 PDF 已验收 | 当前主要验证平台 |
 | Linux | 标准安装、Word、普通 PDF 已在 CI 验证 | MinerU 冷启动未做真实验收 |
-| Windows | 基础 CI、标准安装和 Word 验证 | PDF 自动路由、MinerU 与全新环境安装仍是候选测试范围 |
+| Windows | 基础 CI、标准安装和 Word 验证 | PDF 自动路由、MinerU 与全新环境安装尚未完成真机验收 |
 
-这是边界透明的候选版，不宣称全平台已验证。遇到问题先把错误交给 Agent 在当前项目内诊断；无法安全解决时提交 [GitHub Issues](https://github.com/wukongai/md-import-skill/issues)。
+当前不宣称全平台已验证。遇到问题先把错误交给 Agent 在当前项目内诊断；无法安全解决时提交 [GitHub Issues](https://github.com/wukongai/md-import-skill/issues)。
 
 ## 直接交给 Agent
 

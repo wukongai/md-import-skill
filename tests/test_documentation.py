@@ -211,7 +211,7 @@ class DocumentationTests(unittest.TestCase):
                 self.assertIn(image, guide)
                 self.assertTrue((ROOT / image).is_file())
 
-    def test_public_candidate_explains_platform_evidence_and_agent_recovery(self) -> None:
+    def test_public_preview_explains_platform_evidence_and_agent_recovery(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
@@ -221,10 +221,11 @@ class DocumentationTests(unittest.TestCase):
                     "macOS",
                     "Linux",
                     "Windows",
-                    "候选版",
+                    "公开预览版",
                     "GitHub Issues",
                 ):
                     self.assertIn(fragment, text)
+                self.assertNotIn("候选版", text)
                 self.assertNotIn("Windows 已完整验证", text)
                 self.assertNotIn("支持所有系统，已经完整验证", text)
 

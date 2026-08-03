@@ -4,7 +4,7 @@
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-当前版本是 `0.1.0rc5` 候选版。PDF 进入后会自动选择处理方案：普通文本型 PDF 使用 Microsoft MarkItDown，扫描件或复杂版面使用 MinerU；Word 使用 MarkItDown。
+当前为公开预览版。PDF 进入后会自动选择处理方案：普通文本型 PDF 使用 Microsoft MarkItDown，扫描件或复杂版面使用 MinerU；Word 使用 MarkItDown。
 
 ## 发布状态与系统范围
 
@@ -12,7 +12,7 @@
 - `Linux`：已经在 CI 中完成标准安装、Word 和普通 PDF 验证；
 - `Windows`：已经在 CI 中完成标准安装与 Word 验证；PDF 自动路由、Poppler、MinerU 和全新环境安装尚未完成 Windows 真机验收。
 
-你可以按照下面的步骤安装和使用。当前仍是候选版，不是“所有电脑零问题”的 Stable 版本。遇到安装或转换问题，把错误原样交给 Agent：
+你可以按照下面的步骤安装和使用。不同电脑的系统环境可能有差异；遇到安装或转换问题，把错误原样交给 Agent：
 
 > 请根据当前系统诊断这个问题，只修改当前项目；需要安装依赖或改变系统环境时先告诉我，修复后重新验证 MD Import。
 
