@@ -11,6 +11,7 @@
 - 公开平台证据边界：macOS 已真实验收，Linux 与 Windows 按实际 CI/冷启动证据分别声明。
 - 遇到问题时由 Agent 在当前项目内诊断；Skill Engineering 仅作为可选的系统化改造入口。
 - 新增自动分流、回退、本地图片、默认目录和依赖边界回归测试。
+- 完成 Skill Engineering 1.1、Alibaba Skill Up 与 Microsoft Waza 三方评测；按 Waza 行为反馈收紧 Windows 承诺，并公开保留 Waza 500-token 静态限制。
 
 该版本是核心能力等价改造的 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
 

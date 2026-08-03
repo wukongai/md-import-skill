@@ -65,6 +65,7 @@
     {"path": "docs/images/md-import-boundaries.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
     {"path": "docs/images/md-import-cover.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
     {"path": "docs/images/md-import-workflow.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
+    {"path": "docs/evaluation/2026-08-03-three-way-public-candidate-evaluation.md", "mode": "engineering-evidence", "capability": "independent-evaluation", "tests": ["test_release.py"]},
     {"path": "public-release-manifest.json", "mode": "release-metadata", "capability": "default-deny-closure", "tests": ["test_release.py"], "notes": "Integrity is bound by the candidate fingerprint to avoid recursive self-hashing."},
     {"path": "pyproject.toml", "mode": "build-metadata", "capability": "independent-install", "tests": ["test_release.py"]},
     {"path": "references/dependencies.md", "mode": "documentation", "capability": "dependency-diagnostics", "tests": ["test_documentation.py"]},
