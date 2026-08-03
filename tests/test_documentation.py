@@ -21,6 +21,16 @@ class DocumentationTests(unittest.TestCase):
             self.assertIn(reference, text)
             self.assertTrue((ROOT / reference).is_file())
 
+    def test_skill_uses_clickable_links_for_reference_modules(self) -> None:
+        text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for reference in (
+            "references/workflow.md",
+            "references/dependencies.md",
+            "references/troubleshooting.md",
+        ):
+            with self.subTest(reference=reference):
+                self.assertIn(f"]({reference})", text)
+
     def test_docs_distinguish_delivered_and_planned_capabilities(self) -> None:
         corpus = "\n".join(
             (ROOT / name).read_text(encoding="utf-8")
@@ -199,6 +209,7 @@ class DocumentationTests(unittest.TestCase):
     def test_public_candidate_explains_platform_evidence_and_agent_recovery(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         for name, text in (("guide", guide), ("readme", readme)):
             with self.subTest(document=name):
                 for fragment in (
@@ -218,6 +229,14 @@ class DocumentationTests(unittest.TestCase):
             guide,
         )
         self.assertRegex(guide, re.compile(r"Windows.*尚未.*验收", re.DOTALL))
+        for fragment in (
+            "Windows 当前只验证基础 CI、标准安装与 DOCX",
+            "不得据此承诺 Windows 的文本 PDF、Poppler、自动路由或 MinerU 可用",
+            "故障恢复默认只诊断当前项目",
+            "修复后重新验证",
+        ):
+            with self.subTest(skill_fragment=fragment):
+                self.assertIn(fragment, skill)
 
     def test_skill_engineering_is_an_optional_improvement_path(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")

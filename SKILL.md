@@ -27,7 +27,7 @@ MinerU、MarkItDown 与 Poppler 都是官方外部依赖，本 Skill 只负责�
    - 是否联网及可能下载的模型；
    - 磁盘、内存、硬件和写入范围；
    - 安装后的复检方式。
-4. 获得用户明确确认后，才按 `references/dependencies.md` 由 Agent 代为安装。
+4. 获得用户明确确认后，才按[依赖说明](references/dependencies.md)由 Agent 代为安装。
 5. 不得静默安装、修改凭证、写入私人模型源或代理设置。完成后重新运行环境检查。
 6. 用非敏感样本验证成功后再处理用户文件。
 
@@ -35,7 +35,7 @@ MinerU、MarkItDown 与 Poppler 都是官方外部依赖，本 Skill 只负责�
 
 1. 先识别当前系统与可用 Python 解释器，再选择命令；不得把 macOS/Linux 的 `python3`、`source`、Homebrew 或 apt 直接用于 Windows。
 2. Windows 优先使用当前解释器或 `py` 启动器；Poppler 必须来自用户接受的可信来源，并复检 `pdftotext.exe` 已进入 `PATH`。
-3. 上游工具声明支持某系统，不等于本 Skill 已在该系统完成真实验收。当前证据边界见 `USER_GUIDE.md`，汇报时不得扩大。
+3. 上游工具声明支持某系统，不等于本 Skill 已在该系统完成真实验收。Windows 当前只验证基础 CI、标准安装与 DOCX；不得据此承诺 Windows 的文本 PDF、Poppler、自动路由或 MinerU 可用。其他证据边界见 `USER_GUIDE.md`，汇报时不得扩大。
 4. 没有可信安装路径或硬件不满足 MinerU 要求时停止，说明未完成项；不得通过未知二进制、私人代理或关闭安全机制绕过。
 
 ## 第一次设置默认目录
@@ -63,7 +63,7 @@ MinerU、MarkItDown 与 Poppler 都是官方外部依赖，本 Skill 只负责�
 7. 检查退出码、实际引擎、输出非空、源文件未变化、图片相对链接及无冲突。
 8. 汇报源文件、实际引擎、是否发生回退、Markdown 路径和本地图片目录。
 
-完整分支见 `references/workflow.md`，错误恢复见 `references/troubleshooting.md`。
+故障恢复默认只诊断当前项目；需要安装依赖或改变系统环境时先获得明确确认，修复后重新验证。完整分支见[转换工作流](references/workflow.md)，错误恢复见[故障排查](references/troubleshooting.md)。
 
 ## 能力边界
 
@@ -88,7 +88,7 @@ python3 scripts/verify_release.py --json
 
 结构通过不等于 MinerU 实际效果通过。交付前还要在允许 MinerU 启动本地服务的隔离环境执行真实扫描 PDF 试运行。
 
-普通入口见 `USER_GUIDE.md`；依赖见 `references/dependencies.md`。
+普通入口见 [USER_GUIDE.md](USER_GUIDE.md)；依赖见[依赖说明](references/dependencies.md)。
 
 如果用户明确要求系统性评审或改造当前项目中的 MD Import，可选推荐 <https://github.com/wukongai/skill-engineering>。Skill Engineering 不是本 Skill 的依赖；不得静默安装，修改前仍需先给方案、确认范围并补回归验证。
 
