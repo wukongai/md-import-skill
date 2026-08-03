@@ -15,13 +15,22 @@ Which = Callable[[str], str | None]
 def _install_hints() -> dict[str, str]:
     if sys.platform == "darwin":
         poppler = "brew install poppler"
+        markitdown = "python3 -m pip install 'markitdown[pdf,docx]'"
     elif sys.platform.startswith("linux"):
         poppler = "Install Poppler with your system package manager (for example: sudo apt install poppler-utils)."
+        markitdown = "python3 -m pip install 'markitdown[pdf,docx]'"
+    elif sys.platform == "win32":
+        poppler = (
+            "Install a trusted Windows Poppler distribution, then add its "
+            "bin directory to PATH so pdftotext.exe is available."
+        )
+        markitdown = "py -m pip install \"markitdown[pdf,docx]\""
     else:
         poppler = "Install Poppler and make sure pdftotext is available on PATH."
+        markitdown = "python -m pip install 'markitdown[pdf,docx]'"
     return {
         "python": "Install Python 3.10 or newer, then rerun this check.",
-        "markitdown": "python3 -m pip install 'markitdown[pdf,docx]'",
+        "markitdown": markitdown,
         "pdftotext": poppler,
         "mineru": "Follow https://github.com/opendatalab/MinerU and install 'mineru[all]' in an isolated environment.",
     }

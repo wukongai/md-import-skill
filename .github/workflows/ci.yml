@@ -60,3 +60,51 @@ jobs:
           cd "$RUNNER_TEMP/md-import-install-audit/.agents/skills/md-import-skill"
           python -m unittest tests.test_cli.CliTests.test_real_docx_conversion -v
           python -m unittest tests.test_cli.CliTests.test_real_text_pdf -v
+
+  windows-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependency for the Windows baseline
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "markitdown[pdf,docx]"
+
+      - name: Run deterministic test suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Verify release file closure
+        run: python scripts/verify_release.py --json
+
+      - name: Install the checked-out Skill with the standard installer
+        shell: pwsh
+        run: |
+          $installRoot = Join-Path $env:RUNNER_TEMP "md-import-install-audit"
+          New-Item -ItemType Directory -Force -Path $installRoot | Out-Null
+          Set-Location $installRoot
+          npx --yes skills add $env:GITHUB_WORKSPACE `
+            --skill md-import-skill `
+            --agent codex `
+            --yes `
+            --copy
+          if (-not (Test-Path ".agents/skills/md-import-skill/SKILL.md")) {
+            throw "The standard installer did not create the project Skill."
+          }
+
+      - name: Run the real DOCX MUP from the installed Windows copy
+        shell: pwsh
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          Set-Location (Join-Path $env:RUNNER_TEMP "md-import-install-audit/.agents/skills/md-import-skill")
+          python -m unittest tests.test_cli.CliTests.test_real_docx_conversion -v

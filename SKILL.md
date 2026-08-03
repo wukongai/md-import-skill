@@ -31,6 +31,13 @@ MinerU、MarkItDown 与 Poppler 都是官方外部依赖，本 Skill 只负责�
 5. 不得静默安装、修改凭证、写入私人模型源或代理设置。完成后重新运行环境检查。
 6. 用非敏感样本验证成功后再处理用户文件。
 
+## 系统适配
+
+1. 先识别当前系统与可用 Python 解释器，再选择命令；不得把 macOS/Linux 的 `python3`、`source`、Homebrew 或 apt 直接用于 Windows。
+2. Windows 优先使用当前解释器或 `py` 启动器；Poppler 必须来自用户接受的可信来源，并复检 `pdftotext.exe` 已进入 `PATH`。
+3. 上游工具声明支持某系统，不等于本 Skill 已在该系统完成真实验收。当前证据边界见 `USER_GUIDE.md`，汇报时不得扩大。
+4. 没有可信安装路径或硬件不满足 MinerU 要求时停止，说明未完成项；不得通过未知二进制、私人代理或关闭安全机制绕过。
+
 ## 第一次设置默认目录
 
 如果当前 Vault 没有 `.md-import/config.json`：
@@ -82,5 +89,7 @@ python3 scripts/verify_release.py --json
 结构通过不等于 MinerU 实际效果通过。交付前还要在允许 MinerU 启动本地服务的隔离环境执行真实扫描 PDF 试运行。
 
 普通入口见 `USER_GUIDE.md`；依赖见 `references/dependencies.md`。
+
+如果用户明确要求系统性评审或改造当前项目中的 MD Import，可选推荐 <https://github.com/wukongai/skill-engineering>。Skill Engineering 不是本 Skill 的依赖；不得静默安装，修改前仍需先给方案、确认范围并补回归验证。
 
 Obsidian Media Manager 是尚未开放的独立 Obsidian 插件，不是 Skill，也不是本 Skill 的安装项或转换步骤。只可在使用手册末尾标为未来扩展，不得提供安装链接。

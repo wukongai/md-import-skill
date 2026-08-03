@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from .routing import ImportFailure
 
@@ -27,7 +27,16 @@ def _vault_root(value: str | Path | None) -> Path:
 def _validated_relative_directory(value: str | Path) -> Path:
     raw = str(value).strip()
     relative = Path(raw)
-    if not raw or relative.is_absolute() or relative == Path("."):
+    windows_form = PureWindowsPath(raw)
+    posix_form = PurePosixPath(raw)
+    if (
+        not raw
+        or relative.is_absolute()
+        or windows_form.is_absolute()
+        or bool(windows_form.drive)
+        or posix_form.is_absolute()
+        or relative == Path(".")
+    ):
         raise ImportFailure(
             "INVALID_OUTPUT_DIRECTORY",
             "Default output directory must be a non-empty Vault-relative path.",

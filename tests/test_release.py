@@ -50,6 +50,22 @@ class ReleaseTests(unittest.TestCase):
                 self.assertTrue((ROOT / asset["path"]).is_file())
                 self.assertTrue((ROOT / asset["path"]).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
 
+    def test_ci_has_a_windows_baseline_job(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(
+            encoding="utf-8"
+        )
+        required_fragments = (
+            "windows-test:",
+            "runs-on: windows-latest",
+            'python-version: "3.12"',
+            "npx --yes skills add",
+            "test_real_docx_conversion",
+        )
+        for fragment in required_fragments:
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, workflow)
+        self.assertNotIn("Windows MinerU is verified", workflow)
+
     def test_manifest_is_default_deny_file_closure(self) -> None:
         manifest = json.loads((ROOT / "public-release-manifest.json").read_text())
         entries = manifest["files"]

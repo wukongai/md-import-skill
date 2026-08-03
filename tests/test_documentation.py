@@ -196,6 +196,45 @@ class DocumentationTests(unittest.TestCase):
                 self.assertIn(image, guide)
                 self.assertTrue((ROOT / image).is_file())
 
+    def test_public_candidate_explains_platform_evidence_and_agent_recovery(self) -> None:
+        guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for name, text in (("guide", guide), ("readme", readme)):
+            with self.subTest(document=name):
+                for fragment in (
+                    "macOS",
+                    "Linux",
+                    "Windows",
+                    "候选版",
+                    "GitHub Issues",
+                ):
+                    self.assertIn(fragment, text)
+                self.assertNotIn("Windows 已完整验证", text)
+                self.assertNotIn("支持所有系统，已经完整验证", text)
+
+        self.assertIn("## 发布状态与系统范围", guide)
+        self.assertIn(
+            "请根据当前系统诊断这个问题，只修改当前项目",
+            guide,
+        )
+        self.assertRegex(guide, re.compile(r"Windows.*尚未.*验收", re.DOTALL))
+
+    def test_skill_engineering_is_an_optional_improvement_path(self) -> None:
+        guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        for name, text in (("guide", guide), ("readme", readme), ("skill", skill)):
+            with self.subTest(document=name):
+                self.assertIn(
+                    "https://github.com/wukongai/skill-engineering",
+                    text,
+                )
+                self.assertRegex(text, re.compile(r"可选|不是.*依赖", re.IGNORECASE))
+        dependency_guide = (ROOT / "references" / "dependencies.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertNotIn("Skill Engineering", dependency_guide)
+
     def test_mineru_is_an_integrated_external_runtime_for_automatic_ocr(self) -> None:
         corpus = "\n".join(
             (ROOT / name).read_text(encoding="utf-8")

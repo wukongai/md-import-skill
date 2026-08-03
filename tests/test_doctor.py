@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 from tests._support import ROOT
 
@@ -63,6 +64,26 @@ class EnvironmentDoctorTests(unittest.TestCase):
         checks = {item["id"]: item for item in json.loads(result.stdout)["checks"]}
         self.assertFalse(checks["mineru"]["required"])
         self.assertFalse(checks["pdftotext"]["required"])
+
+    def test_windows_hints_do_not_assume_posix_commands(self) -> None:
+        from md_import_skill.doctor import inspect_environment
+
+        with patch("md_import_skill.doctor.sys.platform", "win32"):
+            payload = inspect_environment(
+                "all",
+                engine="auto",
+                which=lambda _name: None,
+            )
+        checks = {str(item["id"]): item for item in payload["checks"]}
+        markitdown_hint = str(checks["markitdown"]["install_hint"])
+        poppler_hint = str(checks["pdftotext"]["install_hint"])
+        self.assertIn("py -m pip", markitdown_hint)
+        self.assertNotIn("python3", markitdown_hint)
+        self.assertIn("Windows", poppler_hint)
+        self.assertIn("pdftotext.exe", poppler_hint)
+        self.assertNotIn("brew", poppler_hint)
+        self.assertNotIn("apt", poppler_hint)
+
 
 if __name__ == "__main__":
     unittest.main()

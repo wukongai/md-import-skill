@@ -6,6 +6,18 @@
 
 当前版本是 `0.1.0rc5` 候选版。PDF 进入后会自动选择处理方案：普通文本型 PDF 使用 Microsoft MarkItDown，扫描件或复杂版面使用 MinerU；Word 使用 MarkItDown。
 
+## 发布状态与系统范围
+
+- `macOS`：已经完成 Word、普通 PDF 和真实扫描 PDF 转换验收；
+- `Linux`：已经在 CI 中完成标准安装、Word 和普通 PDF 验证；
+- `Windows`：可以参与候选版测试，但 PDF 自动路由、MinerU 和全新环境安装尚未完成 Windows 真机验收。
+
+这意味着它可以交给测试用户使用，但仍不是“所有电脑零问题”的 Stable 版本。遇到安装或转换问题，把错误原样交给 Agent：
+
+> 请根据当前系统诊断这个问题，只修改当前项目；需要安装依赖或改变系统环境时先告诉我，修复后重新验证 MD Import。
+
+如果当前 Agent 仍无法解决，请提交到 [GitHub Issues](https://github.com/wukongai/md-import-skill/issues)。
+
 ## 你可以用它做什么
 
 - 把本地 PDF 自动转成 Markdown；
@@ -128,6 +140,14 @@ Word：
 - 源码与版本：[MD Import GitHub 仓库](https://github.com/wukongai/md-import-skill)
 - 使用问题与建议：[GitHub Issues](https://github.com/wukongai/md-import-skill/issues)
 - 安全问题：[GitHub Security](https://github.com/wukongai/md-import-skill/security)
+
+### 可选：继续优化这个 Skill
+
+如果希望让 Agent 系统地评审、测试或改造当前项目中的 MD Import，可以选择 [Skill Engineering](https://github.com/wukongai/skill-engineering)。它不是 MD Import 的依赖，也不需要为了正常转换而安装。
+
+可以把这句话交给 Agent：
+
+> 帮我安装这个 Skill Engineering 项目：<https://github.com/wukongai/skill-engineering>，然后只针对当前项目里的 MD Import 先做评审和改造方案；我确认后再修改，并在修改后运行完整测试。
 
 ## 后续扩展：Obsidian 插件
 

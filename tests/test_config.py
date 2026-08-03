@@ -41,7 +41,13 @@ class ConfigurationTests(unittest.TestCase):
     def test_default_cannot_escape_vault_or_use_absolute_path(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             vault = Path(folder)
-            for value in ("../outside", "/tmp/outside", ""):
+            for value in (
+                "../outside",
+                "/tmp/outside",
+                r"C:\outside",
+                r"\\server\share",
+                "",
+            ):
                 with self.subTest(value=value):
                     with self.assertRaises(ImportFailure) as raised:
                         configure_default_output(vault, value)

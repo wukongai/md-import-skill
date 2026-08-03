@@ -60,6 +60,8 @@
     {"path": "VERSION", "mode": "release-metadata", "capability": "version", "tests": ["test_release.py"]},
     {"path": "agents/openai.yaml", "mode": "runtime-metadata", "capability": "agent-entry", "tests": ["test_documentation.py"]},
     {"path": "capabilities.json", "mode": "release-metadata", "capability": "capability-truth", "tests": ["test_documentation.py"]},
+    {"path": "docs/superpowers/plans/2026-08-03-trustworthy-candidate-handoff-plan.md", "mode": "engineering-plan", "capability": "release-candidate-governance", "tests": ["test_release.py"]},
+    {"path": "docs/superpowers/specs/2026-08-03-trustworthy-candidate-handoff-design.md", "mode": "engineering-spec", "capability": "release-candidate-governance", "tests": ["test_release.py"]},
     {"path": "docs/images/md-import-boundaries.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
     {"path": "docs/images/md-import-cover.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},
     {"path": "docs/images/md-import-workflow.png", "mode": "generated-documentation-asset", "capability": "user-onboarding", "tests": ["test_documentation.py", "test_release.py"]},

@@ -10,6 +10,8 @@
 
 需要 Python 3.10 或更高版本。运行时代码只使用 Python 标准库。缺少合适版本时应停止，让用户选择 Python 官方安装方式。
 
+Agent 必须使用当前系统实际可用的解释器：macOS/Linux 常见为 `python3`，Windows 常见为 `py` 或 `python`。不要要求普通用户激活虚拟环境；Agent 可以直接调用隔离环境中的解释器。
+
 ## Microsoft MarkItDown
 
 DOCX 与文本型 PDF 使用外部 `markitdown` 命令。安装和版本要求以 [Microsoft MarkItDown 官方仓库](https://github.com/microsoft/markitdown) 为准。
@@ -76,6 +78,21 @@ Debian/Ubuntu：
 ```bash
 sudo apt install poppler-utils
 ```
+
+Windows：
+
+- 不照搬 `brew`、`apt`、`source .venv/bin/activate` 或其他 POSIX 命令；
+- 先核对用户接受的可信 Poppler 分发来源，再确保 `pdftotext.exe` 位于当前 Agent 的 `PATH`；
+- MarkItDown 使用当前 Python 环境安装，MinerU 仅使用其官方当前支持的 Windows 与 Python 版本；
+- 安装后重新运行环境检查，再用非敏感 DOCX、文本 PDF 和扫描 PDF 分别验证。
+
+## 当前平台证据
+
+| 系统 | 已验证 | 尚未验证 |
+|---|---|---|
+| macOS | Word、普通 PDF、真实扫描 PDF、MinerU `pipeline` | 全新用户冷启动安装 |
+| Linux | CI 标准安装、Word、普通 PDF | 真实 MinerU 冷启动 |
+| Windows | 基础 CI、标准安装、真实 DOCX | Poppler 冷启动、PDF 自动路由、真实 MinerU |
 
 MinerU 的安装命令必须在操作时重新核对官方当前说明，不把旧命令当成永久契约。
 
