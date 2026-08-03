@@ -15,17 +15,25 @@ class ReleaseTests(unittest.TestCase):
     def test_version_metadata_is_consistent(self) -> None:
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         self.assertEqual(version, "0.1.0rc5")
-        self.assertIn(f'version = "{version}"', (ROOT / "pyproject.toml").read_text())
-        self.assertIn(version, (ROOT / "CHANGELOG.md").read_text())
-        self.assertIn(version, (ROOT / "src/md_import_skill/__init__.py").read_text())
+        self.assertIn(
+            f'version = "{version}"',
+            (ROOT / "pyproject.toml").read_text(encoding="utf-8"),
+        )
+        self.assertIn(version, (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
+        self.assertIn(
+            version,
+            (ROOT / "src/md_import_skill/__init__.py").read_text(encoding="utf-8"),
+        )
 
     def test_license_notice_and_manifest_exist(self) -> None:
-        self.assertIn("Apache License", (ROOT / "LICENSE").read_text())
+        self.assertIn("Apache License", (ROOT / "LICENSE").read_text(encoding="utf-8"))
         notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
         self.assertIn("MarkItDown", notice)
         self.assertIn("Poppler", notice)
         self.assertIn("MinerU", notice)
-        manifest = json.loads((ROOT / "public-release-manifest.json").read_text())
+        manifest = json.loads(
+            (ROOT / "public-release-manifest.json").read_text(encoding="utf-8")
+        )
         self.assertEqual(manifest["version"], "0.1.0rc5")
         self.assertEqual(manifest["maturity"], "release-candidate")
         self.assertEqual(manifest["license_approval"], "approved-for-public-release")
@@ -34,7 +42,9 @@ class ReleaseTests(unittest.TestCase):
 
     def test_ci_and_generated_documentation_assets_are_declared(self) -> None:
         self.assertTrue((ROOT / ".github/workflows/ci.yml").is_file())
-        manifest = json.loads((ROOT / "public-release-manifest.json").read_text())
+        manifest = json.loads(
+            (ROOT / "public-release-manifest.json").read_text(encoding="utf-8")
+        )
         expected_assets = {
             "docs/images/md-import-cover.png",
             "docs/images/md-import-workflow.png",
@@ -67,7 +77,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotIn("Windows MinerU is verified", workflow)
 
     def test_manifest_is_default_deny_file_closure(self) -> None:
-        manifest = json.loads((ROOT / "public-release-manifest.json").read_text())
+        manifest = json.loads(
+            (ROOT / "public-release-manifest.json").read_text(encoding="utf-8")
+        )
         entries = manifest["files"]
         listed = {entry["path"] for entry in entries}
         actual = {

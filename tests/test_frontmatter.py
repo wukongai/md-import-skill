@@ -25,12 +25,12 @@ class FrontmatterTests(unittest.TestCase):
 
     def test_quotes_yaml_sensitive_filename(self) -> None:
         rendered = render_document(
-            source=Path('a: "quoted".pdf'),
+            source=Path("a # quoted.pdf"),
             source_type="pdf",
             engine="markitdown",
             body="content",
         )
-        self.assertIn('source: "a: \\"quoted\\".pdf"', rendered)
+        self.assertIn('source: "a # quoted.pdf"', rendered)
         self.assertIn('tags: ["import", "pdf"]', rendered)
 
     def test_rejects_empty_body(self) -> None:

@@ -12,6 +12,7 @@
 - 遇到问题时由 Agent 在当前项目内诊断；Skill Engineering 仅作为可选的系统化改造入口。
 - 新增自动分流、回退、本地图片、默认目录和依赖边界回归测试。
 - 完成 Skill Engineering 1.1、Alibaba Skill Up 与 Microsoft Waza 三方评测；按 Waza 行为反馈收紧 Windows 承诺，并公开保留 Waza 500-token 静态限制。
+- 修复首次 Windows CI 暴露的测试文件名与 UTF-8 读取兼容问题，不改变转换实现。
 
 该版本是核心能力等价改造的 release candidate；不是 Stable，不创建 tag 或 GitHub Release。
 
