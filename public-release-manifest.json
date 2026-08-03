@@ -51,6 +51,7 @@
     {"path": ".github/workflows/ci.yml", "mode": "ci", "capability": "remote-regression", "tests": ["github-actions"]},
     {"path": ".gitignore", "mode": "repository-metadata", "capability": "clean-history", "tests": ["test_release.py"]},
     {"path": "CHANGELOG.md", "mode": "documentation", "capability": "release-metadata", "tests": ["test_release.py"]},
+    {"path": "CONTRIBUTING.md", "mode": "documentation", "capability": "community-contribution", "tests": ["test_documentation.py", "test_release.py"]},
     {"path": "LICENSE", "mode": "legal", "capability": "license", "tests": ["test_release.py"]},
     {"path": "NOTICE", "mode": "legal", "capability": "third-party-ledger", "tests": ["test_release.py"]},
     {"path": "README.md", "mode": "documentation", "capability": "user-entry", "tests": ["test_documentation.py"]},

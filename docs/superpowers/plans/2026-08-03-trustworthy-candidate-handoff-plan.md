@@ -1,5 +1,7 @@
 # MD Import Trustworthy Candidate Handoff Implementation Plan
 
+> Document status: historical implementation plan. “Candidate” refers to the frozen evaluation object; the current public-facing name is **v0.1.0 · Public Preview**.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Publish MD Import as an honestly-scoped release candidate with optional Agent-led adaptation, Windows baseline CI, and three-way engineering evaluation.

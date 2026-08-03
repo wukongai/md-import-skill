@@ -115,6 +115,38 @@ class DocumentationTests(unittest.TestCase):
         self.assertNotIn("check_environment.py", guide)
         self.assertNotIn("npx skills", guide)
 
+    def test_readme_keeps_the_agent_quick_start_before_release_details(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("## 发布状态与系统范围", readme)
+        quick_start = readme.index("## 直接交给 Agent")
+        installation = readme.index("## 安装说明")
+        release_status = readme.index("## 发布状态与系统范围")
+        self.assertLess(quick_start, release_status)
+        self.assertLess(installation, release_status)
+
+    def test_current_release_uses_public_preview_language(self) -> None:
+        changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        current_release = changelog.split("## 0.1.0rc4", 1)[0]
+        self.assertIn("公开预览版", current_release)
+        self.assertNotIn("release candidate", current_release)
+        self.assertNotIn("候选版", current_release)
+
+    def test_public_repository_has_a_contribution_entry(self) -> None:
+        guide_path = ROOT / "CONTRIBUTING.md"
+        self.assertTrue(guide_path.is_file())
+        guide = guide_path.read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for fragment in (
+            "GitHub Issues",
+            "公开预览版",
+            "完整测试",
+            "不包含真实私有文档",
+            "不执行 push、tag 或 Release",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, guide)
+        self.assertIn("[参与改进](CONTRIBUTING.md)", readme)
+
     def test_user_facing_install_is_one_short_sentence_and_second_person(self) -> None:
         guide = (ROOT / "USER_GUIDE.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
