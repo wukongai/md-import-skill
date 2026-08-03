@@ -105,8 +105,12 @@ class DocumentationTests(unittest.TestCase):
         agent_entry = guide.index("## 1. 打开 Agent")
         one_click = guide.index("## 2. 安装 MD Import")
         first_conversion = guide.index("## 3. 一句话转换")
+        release_status = guide.index("## 8. 发布状态与系统范围")
+        support = guide.index("## 9. 获取帮助")
         self.assertLess(agent_entry, one_click)
         self.assertLess(one_click, first_conversion)
+        self.assertLess(first_conversion, release_status)
+        self.assertLess(release_status, support)
         self.assertNotIn("```bash", guide)
         self.assertNotIn("check_environment.py", guide)
         self.assertNotIn("npx skills", guide)
@@ -229,7 +233,7 @@ class DocumentationTests(unittest.TestCase):
                 self.assertNotIn("Windows 已完整验证", text)
                 self.assertNotIn("支持所有系统，已经完整验证", text)
 
-        self.assertIn("## 发布状态与系统范围", guide)
+        self.assertIn("## 8. 发布状态与系统范围", guide)
         self.assertIn(
             "请根据当前系统诊断这个问题，只修改当前项目",
             guide,
@@ -290,7 +294,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn("尚未开放", skill)
 
         plugin_preview = guide.index("## 后续扩展：Obsidian 插件")
-        support = guide.index("## 8. 获取帮助")
+        support = guide.index("## 9. 获取帮助")
         self.assertGreater(plugin_preview, support)
 
     def test_public_docs_do_not_embed_author_absolute_paths(self) -> None:

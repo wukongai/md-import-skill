@@ -2,9 +2,9 @@ schema_version: "1.0"
 name: md-import-skill
 kind: atomic
 owner: public-release-owner
-status: release-candidate
-version: 0.1.0rc5
-maturity: release-candidate
+status: public-preview
+version: 0.1.0
+maturity: public-preview
 
 triggers:
   positive:

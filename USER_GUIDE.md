@@ -4,19 +4,7 @@
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-当前为公开预览版。PDF 进入后会自动选择处理方案：普通文本型 PDF 使用 Microsoft MarkItDown，扫描件或复杂版面使用 MinerU；Word 使用 MarkItDown。
-
-## 发布状态与系统范围
-
-- `macOS`：已经完成 Word、普通 PDF 和真实扫描 PDF 转换验收；
-- `Linux`：已经在 CI 中完成标准安装、Word 和普通 PDF 验证；
-- `Windows`：已经在 CI 中完成标准安装与 Word 验证；PDF 自动路由、Poppler、MinerU 和全新环境安装尚未完成 Windows 真机验收。
-
-你可以按照下面的步骤安装和使用。不同电脑的系统环境可能有差异；遇到安装或转换问题，把错误原样交给 Agent：
-
-> 请根据当前系统诊断这个问题，只修改当前项目；需要安装依赖或改变系统环境时先告诉我，修复后重新验证 MD Import。
-
-如果当前 Agent 仍无法解决，请提交到 [GitHub Issues](https://github.com/wukongai/md-import-skill/issues)。
+当前版本是 **v0.1.0 · 公开预览版**。PDF 进入后会自动选择处理方案：普通文本型 PDF 使用 Microsoft MarkItDown，扫描件或复杂版面使用 MinerU；Word 使用 MarkItDown。
 
 ## 你可以用它做什么
 
@@ -135,7 +123,19 @@ Word：
 
 > 帮我卸载当前项目里的 MD Import。保留我的源文件、已经生成的 Markdown、`.assets` 图片和 Obsidian Vault。
 
-## 8. 获取帮助
+## 8. 发布状态与系统范围
+
+- `macOS`：已经完成 Word、普通 PDF 和真实扫描 PDF 转换验收；
+- `Linux`：已经在 CI 中完成标准安装、Word 和普通 PDF 验证；
+- `Windows`：已经在 CI 中完成标准安装与 Word 验证；PDF 自动路由、Poppler、MinerU 和全新环境安装尚未完成 Windows 真机验收。
+
+不同电脑的系统环境可能有差异。遇到安装或转换问题，把错误原样交给 Agent：
+
+> 请根据当前系统诊断这个问题，只修改当前项目；需要安装依赖或改变系统环境时先告诉我，修复后重新验证 MD Import。
+
+如果当前 Agent 仍无法解决，请提交到 [GitHub Issues](https://github.com/wukongai/md-import-skill/issues)。
+
+## 9. 获取帮助
 
 - 源码与版本：[MD Import GitHub 仓库](https://github.com/wukongai/md-import-skill)
 - 使用问题与建议：[GitHub Issues](https://github.com/wukongai/md-import-skill/issues)

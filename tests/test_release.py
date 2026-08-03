@@ -14,7 +14,7 @@ IGNORED_SUFFIXES = {".pyc", ".pyo"}
 class ReleaseTests(unittest.TestCase):
     def test_version_metadata_is_consistent(self) -> None:
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-        self.assertEqual(version, "0.1.0rc5")
+        self.assertEqual(version, "0.1.0")
         self.assertIn(
             f'version = "{version}"',
             (ROOT / "pyproject.toml").read_text(encoding="utf-8"),
@@ -34,11 +34,13 @@ class ReleaseTests(unittest.TestCase):
         manifest = json.loads(
             (ROOT / "public-release-manifest.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(manifest["version"], "0.1.0rc5")
-        self.assertEqual(manifest["maturity"], "release-candidate")
+        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["maturity"], "public-preview")
         self.assertEqual(manifest["license_approval"], "approved-for-public-release")
         self.assertEqual(manifest["remote_status"], "approved-public")
-        self.assertEqual(manifest["release_status"], "rc-without-tag-or-release")
+        self.assertEqual(
+            manifest["release_status"], "public-preview-without-tag-or-release"
+        )
 
     def test_ci_and_generated_documentation_assets_are_declared(self) -> None:
         self.assertTrue((ROOT / ".github/workflows/ci.yml").is_file())

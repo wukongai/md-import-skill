@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0rc5 - 2026-08-03
+## 0.1.0 - 2026-08-03
 
 - 恢复私有原版的核心能力：PDF 自动判断并在 MarkItDown 与 MinerU 之间路由。
 - 文本型 PDF 优先使用 MarkItDown；扫描件使用 MinerU；MarkItDown 原始结果小于 100 字节时自动回退 MinerU。

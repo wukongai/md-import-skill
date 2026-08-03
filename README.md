@@ -2,7 +2,7 @@
 
 ![MD Import：PDF / Word 到 Obsidian Markdown](docs/images/md-import-cover.png)
 
-把 PDF 或 Word 文件交给 Agent，MD Import 会自动转成 Markdown 并保存到 Obsidian Vault。当前为公开预览版。
+把 PDF 或 Word 文件交给 Agent，MD Import 会自动转成 Markdown 并保存到 Obsidian Vault。当前版本是 **v0.1.0 · 公开预览版**。
 
 ## 发布状态
 

@@ -1,6 +1,6 @@
 """Public core for the md-import-skill development candidate."""
 
-__version__ = "0.1.0rc5"
+__version__ = "0.1.0"
 
 from .config import configure_default_output, resolve_output_directory
 from .conversion import ConversionResult, convert_document
