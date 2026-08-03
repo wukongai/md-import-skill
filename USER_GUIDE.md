@@ -10,7 +10,7 @@
 
 - `macOS`：已经完成 Word、普通 PDF 和真实扫描 PDF 转换验收；
 - `Linux`：已经在 CI 中完成标准安装、Word 和普通 PDF 验证；
-- `Windows`：可以参与候选版测试，但 PDF 自动路由、MinerU 和全新环境安装尚未完成 Windows 真机验收。
+- `Windows`：已经在 CI 中完成标准安装与 Word 验证，可以参与候选版测试；PDF 自动路由、Poppler、MinerU 和全新环境安装尚未完成 Windows 真机验收。
 
 这意味着它可以交给测试用户使用，但仍不是“所有电脑零问题”的 Stable 版本。遇到安装或转换问题，把错误原样交给 Agent：
 
