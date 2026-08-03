@@ -147,7 +147,9 @@ class DocumentationTests(unittest.TestCase):
         self.assertNotIn("用户只提出一次目标", guide)
         self.assertNotRegex(
             guide,
-            re.compile(r"普通用户|测试用户|交给用户|可以交给|用户显式|用户明确|用户数据"),
+            re.compile(
+                r"普通用户|测试用户|交给用户|可以交给|参与候选版测试|用户显式|用户明确|用户数据"
+            ),
         )
 
     def test_skill_requires_agent_preview_confirmation_and_recheck(self) -> None:
